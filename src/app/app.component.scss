@@ -29,6 +29,12 @@
   font-weight: 700;
   font-size: 1.1rem;
   color: var(--text);
+
+  // The icon is bright at the top and fades to dark blue at the bottom, so its visible middle
+  // sits above the image centre; this lines it up with the text and the bar.
+  img {
+    translate: 0 1.5px;
+  }
 }
 
 nav {
