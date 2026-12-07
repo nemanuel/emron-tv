@@ -1,6 +1,6 @@
 {
-  "name": "Emron IPTV",
-  "short_name": "Emron IPTV",
+  "name": "Emron TV",
+  "short_name": "Emron TV",
   "description": "Free TV channels from around the world, picked by language.",
   "display": "standalone",
   "scope": "./",

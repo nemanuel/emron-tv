@@ -4,18 +4,18 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'channels' },
   {
     path: 'channels',
-    title: 'Channels · Emron IPTV',
+    title: 'Channels · Emron TV',
     loadComponent: () => import('./channels/channels.component').then((m) => m.ChannelsComponent),
   },
   {
     path: 'favorites',
-    title: 'Favorites · Emron IPTV',
+    title: 'Favorites · Emron TV',
     loadComponent: () =>
       import('./favorites/favorites.component').then((m) => m.FavoritesComponent),
   },
   {
     path: 'watch/:id',
-    title: 'Watch · Emron IPTV',
+    title: 'Watch · Emron TV',
     loadComponent: () => import('./player/player.component').then((m) => m.PlayerComponent),
   },
   { path: '**', redirectTo: 'channels' },

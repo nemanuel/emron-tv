@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "emron-iptv": {
+    "emron-tv": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -60,10 +60,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "emron-iptv:build:production"
+              "buildTarget": "emron-tv:build:production"
             },
             "development": {
-              "buildTarget": "emron-iptv:build:development"
+              "buildTarget": "emron-tv:build:development"
             }
           },
           "defaultConfiguration": "development"
