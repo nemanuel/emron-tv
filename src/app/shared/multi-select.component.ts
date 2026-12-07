@@ -2,11 +2,7 @@ import { Component, computed, input, model } from '@angular/core';
 import { MatOption } from '@angular/material/core';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatSelect, MatSelectChange, MatSelectTrigger } from '@angular/material/select';
-
-export interface SelectOption {
-  id: string;
-  name: string;
-}
+import type { SelectOption } from './select.component';
 
 /** A Material select with checkboxes. Nothing picked means no filter. */
 @Component({

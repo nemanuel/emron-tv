@@ -13,7 +13,9 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
+import { AppUpdate } from './core/app-update.service';
 import { I18n } from './core/i18n.service';
+import { InstallService } from './core/install.service';
 import { ThemeService } from './core/theme.service';
 import { TranslatedTitleStrategy } from './core/title.strategy';
 import { UI_ICONS } from './core/ui-icons';
@@ -49,8 +51,11 @@ export const appConfig: ApplicationConfig = {
         // Trusted: generated at build time from the Material Symbols package, not user input.
         registry.addSvgIconLiteral(name, sanitizer.bypassSecurityTrustHtml(svg));
       }
-      // Apply the saved light/dark mode, and load the interface language before the first render.
+      // Apply the saved light/dark mode, listen for app updates and the browser's install
+      // offer, and load the interface language before the first render.
       inject(ThemeService);
+      inject(AppUpdate);
+      inject(InstallService);
       return inject(I18n).init();
     }),
   ],

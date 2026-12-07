@@ -10,7 +10,7 @@ import { I18n } from '../core/i18n.service';
 import { PrefsService } from '../core/prefs.service';
 import { InViewDirective } from '../shared/in-view.directive';
 import { MultiSelectComponent } from '../shared/multi-select.component';
-import { SearchableOption, SearchableSelectComponent } from '../shared/searchable-select.component';
+import { SelectComponent, type SelectOption } from '../shared/select.component';
 import { ChannelGridComponent } from './channel-grid.component';
 
 const PAGE = 120;
@@ -21,7 +21,7 @@ const PAGE = 120;
   imports: [
     ChannelGridComponent,
     MultiSelectComponent,
-    SearchableSelectComponent,
+    SelectComponent,
     InViewDirective,
     MatFormField,
     MatPrefix,
@@ -47,7 +47,7 @@ export class ChannelsComponent {
     this.i18n.t('CHANNELS.N_CATEGORIES', { count });
 
   /** Languages that have channels, A–Z. */
-  protected readonly languageOptions = computed<SearchableOption[]>(() =>
+  protected readonly languageOptions = computed<SelectOption[]>(() =>
     (this.catalog.index.value()?.languages ?? [])
       .map((l) => ({ id: l.code, name: l.name, hint: String(l.channels) }))
       .sort(byName),

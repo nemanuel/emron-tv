@@ -15,12 +15,15 @@
             <li>
               <a class="open" matRipple [routerLink]="['/watch', item.channel.id]">
                 <span class="logo">
-                  @if (item.channel.logo) {
+                  <!-- A missing or broken logo shows the placeholder: the name's first letter. -->
+                  @let logo = logos.usable(item.channel.logo);
+                  @if (logo) {
                     <img
-                      [src]="item.channel.logo"
+                      [src]="logo"
                       alt=""
                       loading="lazy"
                       referrerpolicy="no-referrer"
+                      (error)="logos.mark(logo)"
                     />
                   } @else {
                     {{ item.initial }}

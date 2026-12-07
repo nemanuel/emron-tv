@@ -8,9 +8,17 @@
         [title]="item.channel.name"
       >
         <span class="logo">
-          @if (item.channel.logo) {
+          <!-- A missing or broken logo shows the placeholder: the name's first letter. -->
+          @let logo = logos.usable(item.channel.logo);
+          @if (logo) {
             <!-- Remote logos of unknown size: NgOptimizedImage needs fixed dimensions or a loader. -->
-            <img [src]="item.channel.logo" alt="" loading="lazy" referrerpolicy="no-referrer" />
+            <img
+              [src]="logo"
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              (error)="logos.mark(logo)"
+            />
           } @else {
             <span class="initial">{{ item.initial }}</span>
           }

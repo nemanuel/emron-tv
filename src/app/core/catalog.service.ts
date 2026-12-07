@@ -1,6 +1,6 @@
 import { Service, computed, inject, resource } from '@angular/core';
 import { CatalogChannel, CatalogIndex, Channel } from './catalog.models';
-import type { SearchableOption } from '../shared/searchable-select.component';
+import type { SelectOption } from '../shared/select.component';
 import { I18n } from './i18n.service';
 import { PrefsService } from './prefs.service';
 
@@ -72,7 +72,7 @@ export class CatalogService {
   });
 
   /** Only the countries that have channels in the picked language, A–Z after "All countries". */
-  readonly countryOptions = computed<SearchableOption[]>(() => {
+  readonly countryOptions = computed<SelectOption[]>(() => {
     const channels = this.languageChannels();
     const counts = new Map<string, number>();
     for (const c of channels) {

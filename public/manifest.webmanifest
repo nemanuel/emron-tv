@@ -2,9 +2,10 @@
   "name": "Emron TV",
   "short_name": "Emron TV",
   "description": "Free TV channels from around the world, picked by language.",
+  "id": "/",
   "display": "standalone",
-  "scope": "./",
-  "start_url": "./",
+  "scope": "/",
+  "start_url": "/",
   "theme_color": "#0f1115",
   "background_color": "#0f1115",
   "icons": [

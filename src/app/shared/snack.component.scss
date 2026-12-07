@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  align-items: center;
+}
+
+.action {
+  color: var(--mat-sys-inverse-primary);
+  font-weight: 600;
+}
+
+.close {
+  color: var(--mat-sys-inverse-on-surface);
+}

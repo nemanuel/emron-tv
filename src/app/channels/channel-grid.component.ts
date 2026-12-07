@@ -4,6 +4,7 @@ import { MatRipple } from '@angular/material/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BrokenLogos } from '../core/broken-logos.service';
 import { CatalogChannel } from '../core/catalog.models';
 import { CatalogService } from '../core/catalog.service';
 import { ChannelView, PrefsService } from '../core/prefs.service';
@@ -21,6 +22,7 @@ import { ChannelView, PrefsService } from '../core/prefs.service';
 export class ChannelGridComponent {
   private readonly prefs = inject(PrefsService);
   private readonly catalog = inject(CatalogService);
+  protected readonly logos = inject(BrokenLogos);
 
   readonly channels = input.required<CatalogChannel[]>();
   readonly view = input<ChannelView>('tiles');

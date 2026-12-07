@@ -132,7 +132,17 @@ h2 {
   color: var(--error);
 }
 
-// Options of the searchable selects (in an overlay, so styled here): name left, count right.
+// Snack bars sit just above the bottom navigation, only as wide as their text and buttons
+// (Material makes them at least 344px wide).
+.mat-mdc-snack-bar-container.app-snack {
+  margin-bottom: calc(80px + env(safe-area-inset-bottom) + 8px) !important;
+
+  .mdc-snackbar__surface {
+    min-width: 0;
+  }
+}
+
+// Options of the Language and Country selects (in an overlay, so styled here): name left, count right.
 .mat-mdc-option .mdc-list-item__primary-text:has(> .option) {
   width: 100%;
 }

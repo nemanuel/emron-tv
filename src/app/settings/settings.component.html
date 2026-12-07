@@ -42,3 +42,16 @@
     </mat-select>
   </mat-form-field>
 </section>
+
+@if (install.canInstall()) {
+  <section class="setting">
+    <mat-icon svgIcon="download" aria-hidden="true" />
+    <div class="text">
+      <h2>{{ 'INSTALL.TITLE' | translate }}</h2>
+      <p class="muted">{{ 'INSTALL.HINT' | translate }}</p>
+    </div>
+    <button mat-flat-button (click)="install.install()">
+      {{ 'INSTALL.ACTION' | translate }}
+    </button>
+  </section>
+}

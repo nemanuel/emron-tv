@@ -44,8 +44,7 @@
 	},
 	"COMMON": {
 		"CLOSE": "Stäng",
-		"LOADING": "Laddar…",
-		"NO_MATCHES": "Inga träffar"
+		"LOADING": "Laddar…"
 	},
 	"FAVORITES": {
 		"ADD": "Lägg till i favoriter",
@@ -54,6 +53,13 @@
 		"MISSING": "{{count}} favoritkanal(er) finns inte längre och är dolda.",
 		"REMOVE": "Ta bort från favoriter",
 		"REMOVE_NAMED": "Ta bort från favoriter: {{name}}"
+	},
+	"INSTALL": {
+		"ACTION": "Installera",
+		"HINT": "Öppna Emron TV från hemskärmen eller skrivbordet, precis som andra appar.",
+		"IOS_HINT": "Tryck på Dela i Safari och sedan på Lägg till på hemskärmen.",
+		"PROMPT": "Installera appen",
+		"TITLE": "Installera appen"
 	},
 	"NAV": {
 		"ABOUT": "Om",
@@ -83,5 +89,9 @@
 		"DARK": "Mörkt",
 		"LIGHT": "Ljust",
 		"SYSTEM": "System"
+	},
+	"UPDATE": {
+		"ACTION": "Uppdatera",
+		"READY": "En ny version av Emron TV är klar"
 	}
 }

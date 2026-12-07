@@ -44,8 +44,7 @@
 	},
 	"COMMON": {
 		"CLOSE": "Kapat",
-		"LOADING": "Yükleniyor…",
-		"NO_MATCHES": "Eşleşme yok"
+		"LOADING": "Yükleniyor…"
 	},
 	"FAVORITES": {
 		"ADD": "Favorilere ekle",
@@ -54,6 +53,13 @@
 		"MISSING": "{{count}} favori kanal artık mevcut değil ve gizlendi.",
 		"REMOVE": "Favorilerden kaldır",
 		"REMOVE_NAMED": "Favorilerden kaldır: {{name}}"
+	},
+	"INSTALL": {
+		"ACTION": "Yükle",
+		"HINT": "Emron TV’yi diğer uygulamalar gibi ana ekranınızdan veya masaüstünüzden açın.",
+		"IOS_HINT": "Safari’de Paylaş’a, ardından Ana Ekrana Ekle’ye dokunun.",
+		"PROMPT": "Uygulamayı yükle",
+		"TITLE": "Uygulamayı yükle"
 	},
 	"NAV": {
 		"ABOUT": "Hakkında",
@@ -83,5 +89,9 @@
 		"DARK": "Koyu",
 		"LIGHT": "Açık",
 		"SYSTEM": "Sistem"
+	},
+	"UPDATE": {
+		"ACTION": "Güncelle",
+		"READY": "Emron TV’nin yeni sürümü hazır"
 	}
 }

@@ -9,6 +9,7 @@ const ICONS = {
   close: 'close',
   contrast: 'contrast',
   dark_mode: 'dark_mode',
+  download: 'download',
   grid_view: 'grid_view',
   info: 'info',
   info_filled: 'info-fill',

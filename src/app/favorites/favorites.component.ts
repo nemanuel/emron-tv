@@ -5,6 +5,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BrokenLogos } from '../core/broken-logos.service';
 import { CatalogChannel } from '../core/catalog.models';
 import { CatalogService, byName } from '../core/catalog.service';
 import { PrefsService } from '../core/prefs.service';
@@ -27,6 +28,7 @@ interface FavoriteItem {
 export class FavoritesComponent {
   protected readonly catalog = inject(CatalogService);
   private readonly prefs = inject(PrefsService);
+  protected readonly logos = inject(BrokenLogos);
 
   protected readonly groups = computed(() => {
     const index = this.catalog.index.value();

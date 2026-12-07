@@ -44,8 +44,7 @@
 	},
 	"COMMON": {
 		"CLOSE": "Close",
-		"LOADING": "Loading…",
-		"NO_MATCHES": "No matches"
+		"LOADING": "Loading…"
 	},
 	"FAVORITES": {
 		"ADD": "Add to favorites",
@@ -54,6 +53,13 @@
 		"MISSING": "{{count}} favorite channel(s) are no longer available and are hidden.",
 		"REMOVE": "Remove from favorites",
 		"REMOVE_NAMED": "Remove from favorites: {{name}}"
+	},
+	"INSTALL": {
+		"ACTION": "Install",
+		"HINT": "Open Emron TV from your home screen or desktop, like any other app.",
+		"IOS_HINT": "In Safari, tap Share, then Add to Home Screen.",
+		"PROMPT": "Install app",
+		"TITLE": "Install app"
 	},
 	"NAV": {
 		"ABOUT": "About",
@@ -83,5 +89,9 @@
 		"DARK": "Dark",
 		"LIGHT": "Light",
 		"SYSTEM": "System"
+	},
+	"UPDATE": {
+		"ACTION": "Update",
+		"READY": "A new version of Emron TV is ready"
 	}
 }

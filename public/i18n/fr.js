@@ -44,8 +44,7 @@
 	},
 	"COMMON": {
 		"CLOSE": "Fermer",
-		"LOADING": "Chargement…",
-		"NO_MATCHES": "Aucun résultat"
+		"LOADING": "Chargement…"
 	},
 	"FAVORITES": {
 		"ADD": "Ajouter aux favoris",
@@ -54,6 +53,13 @@
 		"MISSING": "{{count}} chaîne(s) favorite(s) ne sont plus disponibles et sont masquées.",
 		"REMOVE": "Retirer des favoris",
 		"REMOVE_NAMED": "Retirer des favoris : {{name}}"
+	},
+	"INSTALL": {
+		"ACTION": "Installer",
+		"HINT": "Ouvrez Emron TV depuis votre écran d’accueil ou votre bureau, comme n’importe quelle app.",
+		"IOS_HINT": "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».",
+		"PROMPT": "Installer l’app",
+		"TITLE": "Installer l’app"
 	},
 	"NAV": {
 		"ABOUT": "À propos",
@@ -83,5 +89,9 @@
 		"DARK": "Sombre",
 		"LIGHT": "Clair",
 		"SYSTEM": "Système"
+	},
+	"UPDATE": {
+		"ACTION": "Mettre à jour",
+		"READY": "Une nouvelle version d’Emron TV est prête"
 	}
 }

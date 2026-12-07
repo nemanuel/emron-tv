@@ -1,0 +1,33 @@
+<div matSnackBarLabel>{{ data.message | translate }}</div>
+@if (data.action || data.closable) {
+  <div matSnackBarActions>
+    @if (data.action && data.actionIcon) {
+      <button
+        mat-icon-button
+        matSnackBarAction
+        class="action"
+        [attr.aria-label]="data.action | translate"
+        [title]="data.action | translate"
+        (click)="ref.dismissWithAction()"
+      >
+        <mat-icon [svgIcon]="data.actionIcon" />
+      </button>
+    } @else if (data.action) {
+      <button mat-button matSnackBarAction class="action" (click)="ref.dismissWithAction()">
+        {{ data.action | translate }}
+      </button>
+    }
+    @if (data.closable) {
+      <button
+        mat-icon-button
+        matSnackBarAction
+        class="close"
+        [attr.aria-label]="'COMMON.CLOSE' | translate"
+        [title]="'COMMON.CLOSE' | translate"
+        (click)="ref.dismiss()"
+      >
+        <mat-icon svgIcon="close" />
+      </button>
+    }
+  </div>
+}

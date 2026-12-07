@@ -38,7 +38,8 @@
   .setting {
     grid-template-columns: auto minmax(0, 1fr);
 
-    mat-form-field {
+    mat-form-field,
+    button {
       grid-column: 1 / -1;
       width: 100%;
     }

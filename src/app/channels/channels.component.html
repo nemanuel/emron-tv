@@ -13,7 +13,7 @@
       />
     </mat-form-field>
   }
-  <app-searchable-select
+  <app-select
     [label]="'CHANNELS.LANGUAGE' | translate"
     [placeholder]="'CHANNELS.CHOOSE_LANGUAGE' | translate"
     [options]="languageOptions()"
@@ -21,7 +21,7 @@
     (selectedChange)="prefs.setLanguage($event)"
   />
   @if (prefs.isSetUp()) {
-    <app-searchable-select
+    <app-select
       [label]="'CHANNELS.COUNTRY' | translate"
       [placeholder]="'CHANNELS.ALL_COUNTRIES' | translate"
       [options]="catalog.countryOptions()"
