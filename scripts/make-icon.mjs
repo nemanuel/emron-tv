@@ -7,8 +7,8 @@
 // The TV follows Material Symbols "tv_gen" (Apache 2.0).
 import { writeFileSync } from 'node:fs';
 
-const BG = '#000b2e'; // same as --bg in src/styles.scss
-const FG = '#38c8ff'; // same as --accent
+const BG = '#0f1115'; // same as --bg in src/styles.scss
+const FG = '#4f8cff'; // same as --accent
 
 // Outer body of the TV; the screen is cut out of it, `frame` px in from the edge.
 const TV = { x: 96, y: 145, w: 320, h: 190, r: 12 };
