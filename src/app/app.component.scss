@@ -37,9 +37,9 @@ main {
   position: fixed;
   inset: auto 0 0;
   z-index: 10;
-  // About at the left edge, Settings at the right, Channels and Favorites in the middle.
+  // Four equal columns: About, Channels, Favorites, Settings.
   display: grid;
-  grid-template-columns: minmax(80px, 1fr) repeat(2, minmax(80px, 168px)) minmax(80px, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   height: calc(80px + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--surface);
@@ -55,16 +55,6 @@ main {
     overflow: hidden;
     color: var(--mat-sys-on-surface-variant);
     font: var(--mat-sys-label-medium);
-
-    &:first-child,
-    &:last-child {
-      width: 100%;
-      max-width: 96px;
-    }
-
-    &:last-child {
-      justify-self: end;
-    }
   }
 
   .indicator {
