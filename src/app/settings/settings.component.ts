@@ -5,6 +5,8 @@ import { MatFormField } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatSelect } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
+// Only `version` is bundled, not the rest of package.json.
+import { version } from '../../../package.json';
 import { I18n, type LanguageCode } from '../core/i18n.service';
 import { InstallService } from '../core/install.service';
 import { ThemeService, type ThemeMode } from '../core/theme.service';
@@ -23,6 +25,8 @@ export class SettingsComponent {
   protected readonly i18n = inject(I18n);
   protected readonly theme = inject(ThemeService);
   protected readonly install = inject(InstallService);
+  /** The app's version, from package.json, shown small at the bottom. */
+  protected readonly version = version;
 
   protected readonly modes: { value: ThemeMode; label: string; icon: string }[] = [
     { value: 'system', label: 'SETTINGS.SYSTEM', icon: 'contrast' },

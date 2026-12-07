@@ -88,7 +88,8 @@
 		"APP_LANGUAGE_HINT": "El idioma de los menús, botones y etiquetas de la app.",
 		"DARK": "Oscuro",
 		"LIGHT": "Claro",
-		"SYSTEM": "Sistema"
+		"SYSTEM": "Sistema",
+		"VERSION": "Versión {{version}}"
 	},
 	"UPDATE": {
 		"ACTION": "Actualizar",

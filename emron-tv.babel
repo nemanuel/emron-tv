@@ -2682,6 +2682,41 @@
 									</translation>
 								</translations>
 							</concept_node>
+							<concept_node>
+								<name>VERSION</name>
+								<description/>
+								<comment/>
+								<translations>
+									<translation>
+										<language>en</language>
+										<approved>false</approved>
+									</translation>
+									<translation>
+										<language>ar</language>
+										<approved>false</approved>
+									</translation>
+									<translation>
+										<language>de</language>
+										<approved>false</approved>
+									</translation>
+									<translation>
+										<language>es</language>
+										<approved>false</approved>
+									</translation>
+									<translation>
+										<language>fr</language>
+										<approved>false</approved>
+									</translation>
+									<translation>
+										<language>tr</language>
+										<approved>false</approved>
+									</translation>
+									<translation>
+										<language>sv</language>
+										<approved>false</approved>
+									</translation>
+								</translations>
+							</concept_node>
 						</children>
 					</folder_node>
 					<folder_node>

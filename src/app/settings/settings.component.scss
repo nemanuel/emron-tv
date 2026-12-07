@@ -33,6 +33,13 @@
   }
 }
 
+// The app's version: small and faint, under the settings.
+.version {
+  margin: 1.5rem 0 0;
+  font: var(--mat-sys-body-small);
+  text-align: center;
+}
+
 // On phones the control moves under the text, full width.
 @media (max-width: 640px) {
   .setting {

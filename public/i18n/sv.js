@@ -88,7 +88,8 @@
 		"APP_LANGUAGE_HINT": "Språket i appens menyer, knappar och etiketter.",
 		"DARK": "Mörkt",
 		"LIGHT": "Ljust",
-		"SYSTEM": "System"
+		"SYSTEM": "System",
+		"VERSION": "Version {{version}}"
 	},
 	"UPDATE": {
 		"ACTION": "Uppdatera",

@@ -88,7 +88,8 @@
 		"APP_LANGUAGE_HINT": "لغة القوائم والأزرار والتسميات في التطبيق.",
 		"DARK": "داكن",
 		"LIGHT": "فاتح",
-		"SYSTEM": "النظام"
+		"SYSTEM": "النظام",
+		"VERSION": "الإصدار {{version}}"
 	},
 	"UPDATE": {
 		"ACTION": "تحديث",

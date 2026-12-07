@@ -88,7 +88,8 @@
 		"APP_LANGUAGE_HINT": "Uygulamadaki menülerin, düğmelerin ve etiketlerin dili.",
 		"DARK": "Koyu",
 		"LIGHT": "Açık",
-		"SYSTEM": "Sistem"
+		"SYSTEM": "Sistem",
+		"VERSION": "Sürüm {{version}}"
 	},
 	"UPDATE": {
 		"ACTION": "Güncelle",

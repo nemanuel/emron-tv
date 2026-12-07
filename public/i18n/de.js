@@ -88,7 +88,8 @@
 		"APP_LANGUAGE_HINT": "Die Sprache von Menüs, Schaltflächen und Beschriftungen in der App.",
 		"DARK": "Dunkel",
 		"LIGHT": "Hell",
-		"SYSTEM": "System"
+		"SYSTEM": "System",
+		"VERSION": "Version {{version}}"
 	},
 	"UPDATE": {
 		"ACTION": "Aktualisieren",
