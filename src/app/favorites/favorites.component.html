@@ -1,9 +1,9 @@
-<h1>Favorites</h1>
+<h1>{{ 'NAV.FAVORITES' | translate }}</h1>
 
 @if (catalog.loading() && !total()) {
   <mat-progress-bar mode="indeterminate" />
 } @else if (!total()) {
-  <p class="muted">No favorites yet. Tap the star on a channel to add it here.</p>
+  <p class="muted">{{ 'FAVORITES.EMPTY' | translate }}</p>
 } @else {
   @for (language of groups(); track language.lang) {
     <section class="language">
@@ -26,12 +26,14 @@
                     {{ item.initial }}
                   }
                 </span>
-                <span class="name">{{ item.channel.name }}</span>
+                <span class="name" dir="auto">{{ item.channel.name }}</span>
               </a>
               <button
                 mat-icon-button
-                [attr.aria-label]="'Remove from favorites: ' + item.channel.name"
-                title="Remove from favorites"
+                [attr.aria-label]="
+                  'FAVORITES.REMOVE_NAMED' | translate: { name: item.channel.name }
+                "
+                [title]="'FAVORITES.REMOVE' | translate"
                 (click)="remove(item)"
               >
                 <mat-icon svgIcon="close" />
@@ -45,5 +47,5 @@
 }
 
 @if (missing() > 0) {
-  <p class="muted">{{ missing() }} favorite channel(s) are no longer available and are hidden.</p>
+  <p class="muted">{{ 'FAVORITES.MISSING' | translate: { count: missing() } }}</p>
 }

@@ -16,8 +16,8 @@
           }
         </span>
         <span class="text">
-          <span class="name">{{ item.channel.name }}</span>
-          <span class="subtitle">{{ item.subtitle }}</span>
+          <span class="name" dir="auto">{{ item.channel.name }}</span>
+          <span class="subtitle" dir="auto">{{ item.subtitle }}</span>
         </span>
       </a>
       <button
@@ -26,7 +26,8 @@
         [class.on]="item.favorite"
         [attr.aria-pressed]="item.favorite"
         [attr.aria-label]="
-          (item.favorite ? 'Remove from' : 'Add to') + ' favorites: ' + item.channel.name
+          (item.favorite ? 'FAVORITES.REMOVE_NAMED' : 'FAVORITES.ADD_NAMED')
+            | translate: { name: item.channel.name }
         "
         (click)="toggleFavorite(item.channel)"
       >

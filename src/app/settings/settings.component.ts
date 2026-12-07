@@ -1,13 +1,22 @@
-import { Component } from '@angular/core';
-import { MatFormField, MatLabel, MatHint } from '@angular/material/form-field';
+import { Component, inject } from '@angular/core';
+import { MatOption } from '@angular/material/core';
+import { MatFormField } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
-import { MatOption, MatSelect } from '@angular/material/select';
+import { MatSelect } from '@angular/material/select';
+import { TranslatePipe } from '@ngx-translate/core';
+import { I18n, type LanguageCode } from '../core/i18n.service';
 
-/** App settings. For now only a placeholder for the interface language. */
+/** App settings: the interface language, saved on this device. */
 @Component({
   selector: 'app-settings',
-  imports: [MatFormField, MatLabel, MatHint, MatSelect, MatOption, MatIcon],
+  imports: [MatFormField, MatSelect, MatOption, MatIcon, TranslatePipe],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
 })
-export class SettingsComponent {}
+export class SettingsComponent {
+  protected readonly i18n = inject(I18n);
+
+  protected setLanguage(code: LanguageCode): void {
+    void this.i18n.use(code);
+  }
+}

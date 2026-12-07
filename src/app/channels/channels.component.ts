@@ -4,7 +4,9 @@ import { MatFormField, MatPrefix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { MatProgressBar } from '@angular/material/progress-bar';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CatalogService, byName } from '../core/catalog.service';
+import { I18n } from '../core/i18n.service';
 import { PrefsService } from '../core/prefs.service';
 import { InViewDirective } from '../shared/in-view.directive';
 import { MultiSelectComponent } from '../shared/multi-select.component';
@@ -27,6 +29,7 @@ const PAGE = 120;
     MatIcon,
     MatIconButton,
     MatProgressBar,
+    TranslatePipe,
   ],
   templateUrl: './channels.component.html',
   styleUrl: './channels.component.scss',
@@ -35,7 +38,13 @@ export class ChannelsComponent {
   protected readonly catalog = inject(CatalogService);
   protected readonly prefs = inject(PrefsService);
 
+  private readonly i18n = inject(I18n);
+
   protected readonly search = signal('');
+
+  /** "3 categories", for the Categories field when several are picked. */
+  protected readonly categoryCount = (count: number) =>
+    this.i18n.t('CHANNELS.N_CATEGORIES', { count });
 
   /** Languages that have channels, A–Z. */
   protected readonly languageOptions = computed<SearchableOption[]>(() =>

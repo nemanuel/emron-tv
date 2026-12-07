@@ -1,6 +1,7 @@
 import { Service, computed, inject, resource } from '@angular/core';
 import { CatalogChannel, CatalogIndex, Channel } from './catalog.models';
 import type { SearchableOption } from '../shared/searchable-select.component';
+import { I18n } from './i18n.service';
 import { PrefsService } from './prefs.service';
 
 /** A–Z by name, in the browser's language. */
@@ -17,6 +18,7 @@ async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
 @Service()
 export class CatalogService {
   private readonly prefs = inject(PrefsService);
+  private readonly i18n = inject(I18n);
 
   readonly index = resource({
     loader: ({ abortSignal }) => getJson<CatalogIndex>('catalog/index.json', abortSignal),
@@ -85,7 +87,10 @@ export class CatalogService {
         hint: String(n),
       }))
       .sort(byName);
-    return [{ id: '', name: 'All countries', hint: String(channels.length) }, ...countries];
+    return [
+      { id: '', name: this.i18n.t('CHANNELS.ALL_COUNTRIES'), hint: String(channels.length) },
+      ...countries,
+    ];
   });
 
   /**

@@ -27,6 +27,16 @@
   ],
   "dataGroups": [
     {
+      "name": "translations",
+      "urls": ["/i18n/**"],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 10,
+        "maxAge": "30d",
+        "timeout": "5s"
+      }
+    },
+    {
       "name": "catalog",
       "urls": ["/catalog/**"],
       "cacheConfig": {

@@ -1,117 +1,44 @@
 <img class="logo" src="icons/logo.svg" alt="Emron TV" width="96" height="96" />
-<h1>About Emron TV</h1>
-<p class="lead">
-  A free, open-source app for watching TV channels from around the world. Pick a language, narrow it
-  down by country or category, and keep a list of favorites.
-</p>
+<h1>{{ 'ABOUT.TITLE' | translate }}</h1>
+<p class="lead">{{ 'ABOUT.LEAD' | translate }}</p>
 
 <section>
-  <h2>Where the channels come from</h2>
-  <p>
-    The channel list comes from
-    <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>, a
-    community-maintained collection of links to streams that are publicly available on the internet.
-    It is refreshed every day, so channels that stop working or are removed from iptv-org drop out.
-  </p>
+  <h2>{{ 'ABOUT.SOURCE_TITLE' | translate }}</h2>
+  <p [innerHTML]="'ABOUT.SOURCE' | translate"></p>
 </section>
 
 <section>
-  <h2>Disclaimer</h2>
-  <p>
-    Emron TV does not host, store or relay any video. It only links to streams listed by iptv-org
-    and plays them directly from their source in your browser. We have no control over these
-    streams, their content or their availability.
-  </p>
-  <p>
-    Channel names and logos belong to their owners and are shown only to identify the channels.
-    Whether a stream may be watched where you are is up to its broadcaster and your local law.
-  </p>
-  <p>The app is provided as it is, without any warranty.</p>
+  <h2>{{ 'ABOUT.DISCLAIMER_TITLE' | translate }}</h2>
+  <p>{{ 'ABOUT.DISCLAIMER_1' | translate }}</p>
+  <p>{{ 'ABOUT.DISCLAIMER_2' | translate }}</p>
+  <p>{{ 'ABOUT.DISCLAIMER_3' | translate }}</p>
 </section>
 
 <section>
-  <h2>Removing a channel</h2>
-  <p>If you hold the rights to a channel and want it removed:</p>
+  <h2>{{ 'ABOUT.REMOVE_TITLE' | translate }}</h2>
+  <p>{{ 'ABOUT.REMOVE_INTRO' | translate }}</p>
   <ul>
-    <li>
-      Ask iptv-org to remove it from their lists; see the
-      <a href="https://github.com/iptv-org/iptv#legal" target="_blank" rel="noopener"
-        >legal section of their repository</a
-      >. It then disappears from Emron TV at the next daily update.
-    </li>
-    <li>
-      Or open an issue on
-      <a href="https://github.com/nemanuel/emron-tv/issues" target="_blank" rel="noopener"
-        >Emron TV's GitHub page</a
-      >, and we will remove it from the app.
-    </li>
+    <li [innerHTML]="'ABOUT.REMOVE_IPTV_ORG' | translate"></li>
+    <li [innerHTML]="'ABOUT.REMOVE_ISSUE' | translate"></li>
   </ul>
 </section>
 
 <section>
-  <h2>Privacy</h2>
+  <h2>{{ 'ABOUT.PRIVACY_TITLE' | translate }}</h2>
   <ul>
-    <li>
-      Emron TV has no accounts, no analytics, no ads and no tracking cookies. We do not collect any
-      information about you.
-    </li>
-    <li>
-      Your language, country, categories, view and favorites are saved only in your browser on this
-      device. Clearing your browser data removes them.
-    </li>
-    <li>
-      Streams and channel logos are loaded straight from their own servers, which can see your IP
-      address, as any website can.
-    </li>
-    <li>
-      The app is hosted on GitHub Pages; GitHub keeps server logs as described in the
-      <a
-        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-        target="_blank"
-        rel="noopener"
-        >GitHub Privacy Statement</a
-      >.
-    </li>
-    <li>
-      Built with
-      <a href="https://angular.dev" target="_blank" rel="noopener">Angular</a> and
-      <a href="https://material.angular.dev" target="_blank" rel="noopener">Angular Material</a>,
-      both under the MIT licence.
-    </li>
+    <li>{{ 'ABOUT.PRIVACY_NO_TRACKING' | translate }}</li>
+    <li>{{ 'ABOUT.PRIVACY_LOCAL' | translate }}</li>
+    <li>{{ 'ABOUT.PRIVACY_STREAMS' | translate }}</li>
+    <li [innerHTML]="'ABOUT.PRIVACY_HOSTING' | translate"></li>
   </ul>
 </section>
 
 <section>
-  <h2>Credits and licences</h2>
+  <h2>{{ 'ABOUT.CREDITS_TITLE' | translate }}</h2>
   <ul>
-    <li>
-      Emron TV is open source under the
-      <a
-        href="https://github.com/nemanuel/emron-tv/blob/main/LICENSE"
-        target="_blank"
-        rel="noopener"
-        >MIT licence</a
-      >; the code is on
-      <a href="https://github.com/nemanuel/emron-tv" target="_blank" rel="noopener">GitHub</a>.
-    </li>
-    <li>
-      Channel data:
-      <a href="https://github.com/iptv-org/api" target="_blank" rel="noopener">iptv-org</a>,
-      released into the public domain.
-    </li>
-    <li>
-      App icon ("TV Guide") and interface icons from
-      <a href="https://fonts.google.com/icons" target="_blank" rel="noopener">Material Symbols</a>
-      by Google, under the
-      <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener"
-        >Apache License 2.0</a
-      >.
-    </li>
-    <li>
-      Built with
-      <a href="https://angular.dev" target="_blank" rel="noopener">Angular</a> and
-      <a href="https://material.angular.dev" target="_blank" rel="noopener">Angular Material</a>,
-      both under the MIT licence.
-    </li>
+    <li [innerHTML]="'ABOUT.CREDITS_APP' | translate"></li>
+    <li [innerHTML]="'ABOUT.CREDITS_DATA' | translate"></li>
+    <li [innerHTML]="'ABOUT.CREDITS_ICONS' | translate"></li>
+    <li [innerHTML]="'ABOUT.CREDITS_ANGULAR' | translate"></li>
   </ul>
 </section>

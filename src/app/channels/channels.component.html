@@ -1,15 +1,15 @@
 <div class="pickers">
   <app-searchable-select
-    label="Language"
-    placeholder="Choose a language"
+    [label]="'CHANNELS.LANGUAGE' | translate"
+    [placeholder]="'CHANNELS.CHOOSE_LANGUAGE' | translate"
     [options]="languageOptions()"
     [selected]="prefs.language()"
     (selectedChange)="prefs.setLanguage($event)"
   />
   @if (prefs.isSetUp()) {
     <app-searchable-select
-      label="Country"
-      placeholder="All countries"
+      [label]="'CHANNELS.COUNTRY' | translate"
+      [placeholder]="'CHANNELS.ALL_COUNTRIES' | translate"
       [options]="catalog.countryOptions()"
       [selected]="catalog.selectedCountry()"
       (selectedChange)="prefs.setCountry($event)"
@@ -24,27 +24,31 @@
       <input
         matInput
         type="search"
-        placeholder="Search filter..."
-        aria-label="Filter channels"
+        [placeholder]="'CHANNELS.SEARCH' | translate"
+        [attr.aria-label]="'CHANNELS.SEARCH_LABEL' | translate"
         [value]="search()"
         (input)="setSearch($event)"
       />
     </mat-form-field>
     <div class="filters">
       <app-multi-select
-        label="Categories"
+        [label]="'CHANNELS.CATEGORIES' | translate"
+        [placeholder]="'CHANNELS.ALL_CATEGORIES' | translate"
+        [countText]="categoryCount"
         [options]="categories()"
         [selected]="selectedCategories()"
         (selectedChange)="prefs.setCategories($event)"
       />
-      <span class="count muted">{{ filtered().length }} channels</span>
-      <div class="view" role="group" aria-label="View">
+      <span class="count muted">{{
+        'CHANNELS.COUNT' | translate: { count: filtered().length }
+      }}</span>
+      <div class="view" role="group" [attr.aria-label]="'CHANNELS.VIEW' | translate">
         <button
           mat-icon-button
           [class.active]="prefs.view() === 'tiles'"
           [attr.aria-pressed]="prefs.view() === 'tiles'"
-          aria-label="Show as tiles"
-          title="Show as tiles"
+          [attr.aria-label]="'CHANNELS.SHOW_TILES' | translate"
+          [title]="'CHANNELS.SHOW_TILES' | translate"
           (click)="prefs.setView('tiles')"
         >
           <mat-icon svgIcon="grid_view" />
@@ -53,8 +57,8 @@
           mat-icon-button
           [class.active]="prefs.view() === 'list'"
           [attr.aria-pressed]="prefs.view() === 'list'"
-          aria-label="Show as list"
-          title="Show as list"
+          [attr.aria-label]="'CHANNELS.SHOW_LIST' | translate"
+          [title]="'CHANNELS.SHOW_LIST' | translate"
           (click)="prefs.setView('list')"
         >
           <mat-icon svgIcon="view_list" />
@@ -65,17 +69,17 @@
 }
 
 @if (!prefs.isSetUp()) {
-  <p class="pick">Choose a language above to see its channels.</p>
+  <p class="pick">{{ 'CHANNELS.PICK_LANGUAGE' | translate }}</p>
 } @else if (catalog.error()) {
-  <p class="error">The channel list could not be loaded. Check your connection and reload.</p>
+  <p class="error">{{ 'CHANNELS.LOAD_ERROR' | translate }}</p>
 } @else if (catalog.loading() && !catalog.channels().length) {
   <mat-progress-bar mode="indeterminate" />
 } @else if (!filtered().length) {
-  <p class="muted">No channels match. Try another search, country or category.</p>
+  <p class="muted">{{ 'CHANNELS.NO_MATCH' | translate }}</p>
 } @else {
   <app-channel-grid [channels]="visible()" [view]="prefs.view()" />
   @if (hasMore()) {
     <!-- More cards are added as this comes into view. -->
-    <p class="more muted" (appInView)="showMore()">Loading more channels…</p>
+    <p class="more muted" (appInView)="showMore()">{{ 'CHANNELS.LOADING_MORE' | translate }}</p>
   }
 }

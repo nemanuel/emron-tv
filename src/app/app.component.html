@@ -1,57 +1,59 @@
-<main>
-  <router-outlet />
-</main>
+<div class="shell" [dir]="i18n.dir()">
+  <main>
+    <router-outlet />
+  </main>
 
-<!-- Material 3 navigation bar: icon in a pill that fills in when active, label below.
-     About, Channels, Favorites and Settings share the width evenly. -->
-<nav class="bottom" aria-label="Main">
-  <a
-    matRipple
-    routerLink="/about"
-    routerLinkActive="active"
-    #about="routerLinkActive"
-    [attr.aria-current]="about.isActive ? 'page' : null"
-  >
-    <span class="indicator">
-      <mat-icon [svgIcon]="about.isActive ? 'info_filled' : 'info'" />
-    </span>
-    <span class="label">About</span>
-  </a>
-  <a
-    matRipple
-    routerLink="/"
-    routerLinkActive="active"
-    #channels="routerLinkActive"
-    [routerLinkActiveOptions]="{ exact: true }"
-    [attr.aria-current]="channels.isActive ? 'page' : null"
-  >
-    <span class="indicator">
-      <mat-icon [svgIcon]="channels.isActive ? 'live_tv_filled' : 'live_tv'" />
-    </span>
-    <span class="label">Channels</span>
-  </a>
-  <a
-    matRipple
-    routerLink="/favorites"
-    routerLinkActive="active"
-    #favorites="routerLinkActive"
-    [attr.aria-current]="favorites.isActive ? 'page' : null"
-  >
-    <span class="indicator">
-      <mat-icon [svgIcon]="favorites.isActive ? 'star_filled' : 'star'" />
-    </span>
-    <span class="label">Favorites</span>
-  </a>
-  <a
-    matRipple
-    routerLink="/settings"
-    routerLinkActive="active"
-    #settings="routerLinkActive"
-    [attr.aria-current]="settings.isActive ? 'page' : null"
-  >
-    <span class="indicator">
-      <mat-icon [svgIcon]="settings.isActive ? 'settings_ring' : 'settings_ring'" />
-    </span>
-    <span class="label">Settings</span>
-  </a>
-</nav>
+  <!-- Material 3 navigation bar: icon in a pill that fills in when active, label below.
+       About, Channels, Favorites and Settings share the width evenly. -->
+  <nav class="bottom" [attr.aria-label]="'NAV.MAIN' | translate">
+    <a
+      matRipple
+      routerLink="/about"
+      routerLinkActive="active"
+      #about="routerLinkActive"
+      [attr.aria-current]="about.isActive ? 'page' : null"
+    >
+      <span class="indicator">
+        <mat-icon [svgIcon]="about.isActive ? 'info_filled' : 'info'" />
+      </span>
+      <span class="label">{{ 'NAV.ABOUT' | translate }}</span>
+    </a>
+    <a
+      matRipple
+      routerLink="/"
+      routerLinkActive="active"
+      #channels="routerLinkActive"
+      [routerLinkActiveOptions]="{ exact: true }"
+      [attr.aria-current]="channels.isActive ? 'page' : null"
+    >
+      <span class="indicator">
+        <mat-icon [svgIcon]="channels.isActive ? 'live_tv_filled' : 'live_tv'" />
+      </span>
+      <span class="label">{{ 'NAV.CHANNELS' | translate }}</span>
+    </a>
+    <a
+      matRipple
+      routerLink="/favorites"
+      routerLinkActive="active"
+      #favorites="routerLinkActive"
+      [attr.aria-current]="favorites.isActive ? 'page' : null"
+    >
+      <span class="indicator">
+        <mat-icon [svgIcon]="favorites.isActive ? 'star_filled' : 'star'" />
+      </span>
+      <span class="label">{{ 'NAV.FAVORITES' | translate }}</span>
+    </a>
+    <a
+      matRipple
+      routerLink="/settings"
+      routerLinkActive="active"
+      #settings="routerLinkActive"
+      [attr.aria-current]="settings.isActive ? 'page' : null"
+    >
+      <span class="indicator">
+        <mat-icon svgIcon="settings_ring" />
+      </span>
+      <span class="label">{{ 'NAV.SETTINGS' | translate }}</span>
+    </a>
+  </nav>
+</div>

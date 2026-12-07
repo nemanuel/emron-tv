@@ -79,7 +79,7 @@
 .star {
   position: absolute;
   top: 0.25rem;
-  right: 0.25rem;
+  inset-inline-end: 0.25rem;
   background: rgb(0 0 0 / 0.55);
   color: #fff;
 
@@ -99,7 +99,7 @@
   .card {
     display: flex;
     align-items: center;
-    padding-right: 0.25rem;
+    padding-inline-end: 0.25rem;
   }
 
   .open {

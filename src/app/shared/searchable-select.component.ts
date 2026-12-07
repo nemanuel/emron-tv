@@ -8,6 +8,7 @@ import { MatOption } from '@angular/material/core';
 import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export interface SearchableOption {
   id: string;
@@ -31,6 +32,7 @@ export interface SearchableOption {
     MatAutocomplete,
     MatAutocompleteTrigger,
     MatOption,
+    TranslatePipe,
   ],
   templateUrl: './searchable-select.component.html',
   styleUrl: './searchable-select.component.scss',

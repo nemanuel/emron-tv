@@ -14,6 +14,7 @@ import { Location } from '@angular/common';
 import { MatButton, MatFabButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import type Hls from 'hls.js';
 import { Stream } from '../core/catalog.models';
 import { CatalogService } from '../core/catalog.service';
@@ -30,7 +31,7 @@ const nativeHls = (): boolean =>
 
 @Component({
   selector: 'app-player',
-  imports: [MatIconButton, MatButton, MatFabButton, MatIcon],
+  imports: [MatIconButton, MatButton, MatFabButton, MatIcon, TranslatePipe],
   host: {
     role: 'dialog',
     'aria-modal': 'true',

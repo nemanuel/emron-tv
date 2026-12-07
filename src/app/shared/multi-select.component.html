@@ -2,7 +2,7 @@
   <mat-label>{{ label() }}</mat-label>
   <mat-select
     multiple
-    [placeholder]="allText()"
+    [placeholder]="placeholder()"
     [value]="selected()"
     (selectionChange)="changed($event)"
   >

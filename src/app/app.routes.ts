@@ -4,28 +4,28 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'Channels · Emron TV',
+    title: 'NAV.CHANNELS',
     loadComponent: () => import('./channels/channels.component').then((m) => m.ChannelsComponent),
   },
   {
     path: 'favorites',
-    title: 'Favorites · Emron TV',
+    title: 'NAV.FAVORITES',
     loadComponent: () =>
       import('./favorites/favorites.component').then((m) => m.FavoritesComponent),
   },
   {
     path: 'watch/:id',
-    title: 'Watch · Emron TV',
+    title: 'PLAYER.WATCH',
     loadComponent: () => import('./player/player.component').then((m) => m.PlayerComponent),
   },
   {
     path: 'about',
-    title: 'About · Emron TV',
+    title: 'NAV.ABOUT',
     loadComponent: () => import('./about/about.component').then((m) => m.AboutComponent),
   },
   {
     path: 'settings',
-    title: 'Settings · Emron TV',
+    title: 'NAV.SETTINGS',
     loadComponent: () => import('./settings/settings.component').then((m) => m.SettingsComponent),
   },
   // Links from when the channel list lived at /channels.

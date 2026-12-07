@@ -18,15 +18,17 @@ export interface SelectOption {
 export class MultiSelectComponent {
   /** The field's label, e.g. "Categories". */
   readonly label = input.required<string>();
+  /** Shown when nothing is picked, e.g. "All categories". */
+  readonly placeholder = input.required<string>();
+  /** The summary when several are picked, e.g. n => "3 categories". */
+  readonly countText = input.required<(count: number) => string>();
   readonly options = input.required<SelectOption[]>();
   readonly selected = model<string[]>([]);
-
-  protected readonly allText = computed(() => `All ${this.label().toLowerCase()}`);
 
   protected readonly summary = computed(() => {
     const picked = this.options().filter((o) => this.selected().includes(o.id));
     if (picked.length === 1) return picked[0].name;
-    return `${picked.length} ${this.label().toLowerCase()}`;
+    return this.countText()(picked.length);
   });
 
   protected changed(event: MatSelectChange): void {

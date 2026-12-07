@@ -1,16 +1,22 @@
-<h1>Settings</h1>
+<h1>{{ 'NAV.SETTINGS' | translate }}</h1>
 
 <section class="setting">
   <mat-icon svgIcon="language" aria-hidden="true" />
   <div class="text">
-    <h2 id="app-language">App language</h2>
-    <p class="muted">The language of menus, buttons and labels in the app.</p>
+    <h2 id="app-language">{{ 'SETTINGS.APP_LANGUAGE' | translate }}</h2>
+    <p class="muted">{{ 'SETTINGS.APP_LANGUAGE_HINT' | translate }}</p>
   </div>
   <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>Language</mat-label>
-    <mat-select value="en" disabled aria-labelledby="app-language">
-      <mat-option value="en">English</mat-option>
+    <mat-select
+      aria-labelledby="app-language"
+      [value]="i18n.lang()"
+      (selectionChange)="setLanguage($event.value)"
+    >
+      @for (language of i18n.languages; track language.code) {
+        <mat-option [value]="language.code" [attr.lang]="language.code">
+          {{ language.native }}
+        </mat-option>
+      }
     </mat-select>
-    <mat-hint>More languages coming soon</mat-hint>
   </mat-form-field>
 </section>

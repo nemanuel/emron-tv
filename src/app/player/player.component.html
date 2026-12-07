@@ -1,6 +1,14 @@
 <header>
-  <h1 id="player-title">{{ channel()?.name ?? (loading() ? 'Loading…' : 'Channel not found') }}</h1>
-  <button #closeButton mat-icon-button aria-label="Close" title="Close" (click)="close()">
+  <h1 id="player-title" dir="auto">
+    {{ channel()?.name ?? ((loading() ? 'COMMON.LOADING' : 'PLAYER.NOT_FOUND_TITLE') | translate) }}
+  </h1>
+  <button
+    #closeButton
+    mat-icon-button
+    [attr.aria-label]="'COMMON.CLOSE' | translate"
+    [title]="'COMMON.CLOSE' | translate"
+    (click)="close()"
+  >
     <mat-icon svgIcon="close" />
   </button>
 </header>
@@ -9,18 +17,14 @@
   <video #video controls playsinline x-webkit-airplay="allow"></video>
   @if (!channel()) {
     <div class="overlay">
-      @if (loading()) {
-        Loading…
-      } @else {
-        This channel was not found. It may be in a language you have not picked.
-      }
+      {{ (loading() ? 'COMMON.LOADING' : 'PLAYER.NOT_FOUND') | translate }}
     </div>
   } @else {
     @switch (status()) {
       @case ('loading') {
         @if (current()) {
           <div class="overlay">
-            Connecting… stream {{ attempt() + 1 }} of {{ streams().length }}
+            {{ 'PLAYER.CONNECTING' | translate: { n: attempt() + 1, total: streams().length } }}
           </div>
         }
       }
@@ -28,14 +32,14 @@
         <div class="overlay">
           <button mat-fab extended (click)="playClicked()">
             <mat-icon svgIcon="play_arrow" />
-            Play
+            {{ 'PLAYER.PLAY' | translate }}
           </button>
         </div>
       }
       @case ('failed') {
         <div class="overlay">
-          <p>This channel is not available right now.</p>
-          <button mat-flat-button (click)="retry()">Try again</button>
+          <p>{{ 'PLAYER.UNAVAILABLE' | translate }}</p>
+          <button mat-flat-button (click)="retry()">{{ 'PLAYER.TRY_AGAIN' | translate }}</button>
         </div>
       }
     }
@@ -50,19 +54,19 @@
           {{ s.quality }} ·
         }
         @if (s.notAlwaysOn) {
-          May not broadcast 24/7 ·
+          {{ 'PLAYER.NOT_24_7' | translate }} ·
         }
         @if (s.geoBlocked) {
-          May be blocked in your country ·
+          {{ 'PLAYER.GEO_BLOCKED' | translate }} ·
         }
-        Stream {{ attempt() + 1 }} of {{ streams().length }}
+        {{ 'PLAYER.STREAM' | translate: { n: attempt() + 1, total: streams().length } }}
       </p>
     }
     <div class="actions">
       @if (streams().length > 1 && status() !== 'failed') {
         <button mat-stroked-button (click)="next()">
           <mat-icon svgIcon="skip_next" />
-          Next stream
+          {{ 'PLAYER.NEXT_STREAM' | translate }}
         </button>
       }
       <button
@@ -70,8 +74,8 @@
         class="star"
         [class.on]="favorite()"
         [attr.aria-pressed]="favorite()"
-        [attr.aria-label]="favorite() ? 'Remove from favorites' : 'Add to favorites'"
-        [title]="favorite() ? 'Remove from favorites' : 'Add to favorites'"
+        [attr.aria-label]="(favorite() ? 'FAVORITES.REMOVE' : 'FAVORITES.ADD') | translate"
+        [title]="(favorite() ? 'FAVORITES.REMOVE' : 'FAVORITES.ADD') | translate"
         (click)="toggleFavorite()"
       >
         <mat-icon [svgIcon]="favorite() ? 'star_filled' : 'star'" />
