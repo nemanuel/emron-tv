@@ -1,5 +1,5 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
+import { MatIconButton } from '@angular/material/button';
 import { MatFormField, MatPrefix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
@@ -25,8 +25,7 @@ const PAGE = 120;
     MatPrefix,
     MatInput,
     MatIcon,
-    MatButtonToggleGroup,
-    MatButtonToggle,
+    MatIconButton,
     MatProgressBar,
   ],
   templateUrl: './channels.component.html',

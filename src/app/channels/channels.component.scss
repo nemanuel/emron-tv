@@ -37,11 +37,21 @@
   white-space: nowrap;
 }
 
-// Pushed to the right end of the row, as tall as the fields beside it.
-mat-button-toggle-group {
+// Pushed to the right end of the row; the current view is highlighted.
+.view {
+  display: flex;
   flex: none;
+  gap: 0.25rem;
   margin-left: auto;
-  --mat-button-toggle-height: 56px;
+
+  button {
+    color: var(--muted);
+  }
+
+  .active {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
 }
 
 @media (max-width: 640px) {

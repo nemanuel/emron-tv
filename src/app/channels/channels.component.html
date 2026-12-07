@@ -38,19 +38,28 @@
         (selectedChange)="prefs.setCategories($event)"
       />
       <span class="count muted">{{ filtered().length }} channels</span>
-      <mat-button-toggle-group
-        hideSingleSelectionIndicator
-        aria-label="View"
-        [value]="prefs.view()"
-        (change)="prefs.setView($event.value)"
-      >
-        <mat-button-toggle value="tiles" aria-label="Show as tiles" title="Show as tiles">
+      <div class="view" role="group" aria-label="View">
+        <button
+          mat-icon-button
+          [class.active]="prefs.view() === 'tiles'"
+          [attr.aria-pressed]="prefs.view() === 'tiles'"
+          aria-label="Show as tiles"
+          title="Show as tiles"
+          (click)="prefs.setView('tiles')"
+        >
           <mat-icon svgIcon="grid_view" />
-        </mat-button-toggle>
-        <mat-button-toggle value="list" aria-label="Show as list" title="Show as list">
+        </button>
+        <button
+          mat-icon-button
+          [class.active]="prefs.view() === 'list'"
+          [attr.aria-pressed]="prefs.view() === 'list'"
+          aria-label="Show as list"
+          title="Show as list"
+          (click)="prefs.setView('list')"
+        >
           <mat-icon svgIcon="view_list" />
-        </mat-button-toggle>
-      </mat-button-toggle-group>
+        </button>
+      </div>
     </div>
   </div>
 }

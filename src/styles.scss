@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 
-// Material 3, dark, in the logo's amber-to-pink colours. The system font is used instead of
+// Material 3, dark, recoloured below with the app's original palette. The system font is used instead of
 // Roboto, so no font is fetched from Google.
 html {
   color-scheme: dark;
@@ -8,8 +8,7 @@ html {
     (
       color: (
         theme-type: dark,
-        primary: mat.$orange-palette,
-        tertiary: mat.$rose-palette,
+        primary: mat.$blue-palette,
       ),
       typography: (
         plain-family: (
@@ -33,17 +32,48 @@ html {
     )
   );
 
-  // The app's own names for the Material system colours.
-  --bg: var(--mat-sys-surface);
-  --surface: var(--mat-sys-surface-container);
-  --border: var(--mat-sys-outline-variant);
-  --text: var(--mat-sys-on-surface);
-  --muted: var(--mat-sys-on-surface-variant);
-  --accent: var(--mat-sys-primary);
-  --accent-soft: var(--mat-sys-secondary-container);
-  --logo-bg: var(--mat-sys-surface-container-highest);
+  // The app's original colours, kept from before Material.
+  --bg: #0f1115;
+  --surface: #171a21;
+  --border: #2a2f3a;
+  --text: #eef1f6;
+  --muted: #9aa3b2;
+  --accent: #4f8cff;
+  --accent-soft: rgb(79 140 255 / 0.18);
   --star: #ffc940;
-  --error: var(--mat-sys-error);
+  --error: #ff6b6b;
+  --logo-bg: #222733;
+
+  // Material's system colours, pointed at those, so its components match the rest of the app.
+  --mat-sys-background: var(--bg);
+  --mat-sys-surface: var(--bg);
+  --mat-sys-surface-dim: var(--bg);
+  --mat-sys-surface-bright: var(--logo-bg);
+  --mat-sys-surface-container-lowest: #0b0d11;
+  --mat-sys-surface-container-low: #13161c;
+  --mat-sys-surface-container: var(--surface);
+  --mat-sys-surface-container-high: #1c2029;
+  --mat-sys-surface-container-highest: var(--logo-bg);
+  --mat-sys-surface-variant: var(--logo-bg);
+  --mat-sys-on-background: var(--text);
+  --mat-sys-on-surface: var(--text);
+  --mat-sys-on-surface-variant: var(--muted);
+  --mat-sys-outline: #3a4150;
+  --mat-sys-outline-variant: var(--border);
+  --mat-sys-primary: var(--accent);
+  --mat-sys-on-primary: #fff;
+  --mat-sys-primary-container: #1f3157;
+  --mat-sys-on-primary-container: var(--text);
+  --mat-sys-secondary: var(--accent);
+  --mat-sys-on-secondary: #fff;
+  --mat-sys-secondary-container: #1f3157;
+  --mat-sys-on-secondary-container: var(--text);
+  --mat-sys-tertiary: var(--accent);
+  --mat-sys-on-tertiary: #fff;
+  --mat-sys-tertiary-container: #1f3157;
+  --mat-sys-on-tertiary-container: var(--text);
+  --mat-sys-error: var(--error);
+  --mat-sys-on-error: #fff;
 }
 
 *,
@@ -57,6 +87,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font: var(--mat-sys-body-large);
+  line-height: 1.4;
 }
 
 a {

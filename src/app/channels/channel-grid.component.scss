@@ -7,17 +7,17 @@
   list-style: none;
 }
 
-// Material 3 filled card.
 .card {
   position: relative;
   overflow: hidden;
-  border-radius: var(--mat-sys-corner-medium);
-  background: var(--mat-sys-surface-container-high);
-  transition: background-color 0.15s;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  transition: border-color 0.15s;
 
   &:hover,
   &:focus-within {
-    background: var(--mat-sys-surface-container-highest);
+    border-color: var(--accent);
   }
 }
 
@@ -37,8 +37,8 @@
   place-items: center;
   aspect-ratio: 16 / 9;
   margin-bottom: 0.25rem;
-  border-radius: var(--mat-sys-corner-small);
-  background: var(--mat-sys-surface-container-lowest);
+  border-radius: 0.5rem;
+  background: var(--logo-bg);
 
   img {
     position: absolute;
