@@ -19,7 +19,7 @@ export class SettingsComponent {
   protected readonly theme = inject(ThemeService);
 
   protected readonly modes: { value: ThemeMode; label: string; icon: string }[] = [
-    { value: 'system', label: 'SETTINGS.SYSTEM', icon: 'routine' },
+    { value: 'system', label: 'SETTINGS.SYSTEM', icon: 'contrast' },
     { value: 'light', label: 'SETTINGS.LIGHT', icon: 'light_mode' },
     { value: 'dark', label: 'SETTINGS.DARK', icon: 'dark_mode' },
   ];
