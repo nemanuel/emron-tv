@@ -1,6 +1,6 @@
 {
   "name": "emron-tv",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "catalog": "node scripts/build-catalog.mjs --check --langs ara,deu,eng,fra,spa,tur",
