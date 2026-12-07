@@ -1,0 +1,73 @@
+.pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  input {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 420px;
+  }
+
+  app-multi-select {
+    flex: none;
+  }
+}
+
+.count {
+  white-space: nowrap;
+}
+
+// Pushed to the right end of the row.
+.views {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    color: var(--muted);
+
+    &.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+}
+
+@media (max-width: 520px) {
+  .count {
+    display: none;
+  }
+}
+
+.more {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.pick {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  text-align: center;
+}

@@ -1,0 +1,149 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  transition: border-color 0.15s;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--accent);
+  }
+}
+
+.open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  color: var(--text);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.25rem;
+  border-radius: 0.5rem;
+  background: var(--logo-bg);
+  position: relative;
+
+  img {
+    position: absolute;
+    inset: 10%;
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+  }
+}
+
+.initial {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.star {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+
+  &.on {
+    color: var(--star);
+  }
+}
+
+// List view: one row per channel with a small square logo, name and categories, star on the right.
+:host(.list) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    padding-right: 0.5rem;
+    border-radius: 0.6rem;
+  }
+
+  .open {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .logo {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 0.35rem;
+
+    img {
+      inset: 4px;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+    }
+  }
+
+  .initial {
+    font-size: 1.1rem;
+  }
+
+  .star {
+    position: static;
+    flex: none;
+    background: transparent;
+    color: var(--muted);
+
+    &.on {
+      color: var(--star);
+    }
+  }
+}

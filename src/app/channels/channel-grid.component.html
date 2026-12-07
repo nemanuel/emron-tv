@@ -1,0 +1,32 @@
+<ul class="grid">
+  @for (item of items(); track item.channel.id) {
+    <li class="card">
+      <a class="open" [routerLink]="['/watch', item.channel.id]" [title]="item.channel.name">
+        <span class="logo">
+          @if (item.channel.logo) {
+            <!-- Remote logos of unknown size: NgOptimizedImage needs fixed dimensions or a loader. -->
+            <img [src]="item.channel.logo" alt="" loading="lazy" referrerpolicy="no-referrer" />
+          } @else {
+            <span class="initial">{{ item.initial }}</span>
+          }
+        </span>
+        <span class="text">
+          <span class="name">{{ item.channel.name }}</span>
+          <span class="subtitle">{{ item.subtitle }}</span>
+        </span>
+      </a>
+      <button
+        type="button"
+        class="star"
+        [class.on]="item.favorite"
+        [attr.aria-pressed]="item.favorite"
+        [attr.aria-label]="
+          (item.favorite ? 'Remove from' : 'Add to') + ' favorites: ' + item.channel.name
+        "
+        (click)="toggleFavorite(item.channel)"
+      >
+        {{ item.favorite ? '★' : '☆' }}
+      </button>
+    </li>
+  }
+</ul>

@@ -1,0 +1,48 @@
+<h1>Favorites</h1>
+
+@if (catalog.loading() && !total()) {
+  <p class="muted">Loading…</p>
+} @else if (!total()) {
+  <p class="muted">No favorites yet. Tap ☆ on a channel to add it here.</p>
+} @else {
+  @for (language of groups(); track language.lang) {
+    <section class="language">
+      <h2>{{ language.name }}</h2>
+      @for (country of language.countries; track country.code) {
+        <h3>{{ country.name }}</h3>
+        <ol class="list">
+          @for (item of country.items; track item.channel.id) {
+            <li>
+              <a class="open" [routerLink]="['/watch', item.channel.id]">
+                <span class="logo">
+                  @if (item.channel.logo) {
+                    <img
+                      [src]="item.channel.logo"
+                      alt=""
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                  } @else {
+                    {{ item.initial }}
+                  }
+                </span>
+                <span class="name">{{ item.channel.name }}</span>
+              </a>
+              <button
+                type="button"
+                [attr.aria-label]="'Remove: ' + item.channel.name"
+                (click)="remove(item)"
+              >
+                ✕
+              </button>
+            </li>
+          }
+        </ol>
+      }
+    </section>
+  }
+}
+
+@if (missing() > 0) {
+  <p class="muted">{{ missing() }} favorite channel(s) are no longer available and are hidden.</p>
+}

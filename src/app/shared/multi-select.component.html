@@ -1,0 +1,30 @@
+<button
+  type="button"
+  class="trigger"
+  [class.active]="selected().length > 0"
+  [attr.aria-expanded]="open()"
+  aria-haspopup="true"
+  (click)="open.set(!open())"
+>
+  <span class="text">{{ buttonText() }}</span>
+  <span class="caret" aria-hidden="true">▾</span>
+</button>
+
+@if (open()) {
+  <div class="panel" role="group" [attr.aria-label]="label()">
+    <ul>
+      @for (item of items(); track item.id) {
+        <li>
+          <label [class.picked]="item.picked">
+            <input type="checkbox" [checked]="item.picked" (change)="toggle(item.id)" />
+            {{ item.name }}
+          </label>
+        </li>
+      }
+    </ul>
+    <div class="footer">
+      <button type="button" [disabled]="!selected().length" (click)="clear()">Clear</button>
+      <button type="button" class="primary" (click)="open.set(false)">Done</button>
+    </div>
+  </div>
+}

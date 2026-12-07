@@ -1,0 +1,51 @@
+<a class="back" routerLink="/channels">← Channels</a>
+
+<div class="stage">
+  <video #video controls playsinline x-webkit-airplay="allow"></video>
+  @switch (status()) {
+    @case ('loading') {
+      @if (current()) {
+        <div class="overlay">Connecting… stream {{ attempt() + 1 }} of {{ streams().length }}</div>
+      }
+    }
+    @case ('blocked') {
+      <button type="button" class="overlay play" (click)="playClicked()">▶ Play</button>
+    }
+    @case ('failed') {
+      <div class="overlay">
+        <p>This channel is not available right now.</p>
+        <button type="button" (click)="retry()">Try again</button>
+      </div>
+    }
+  }
+</div>
+
+@if (channel(); as ch) {
+  <div class="info">
+    <h1>{{ ch.name }}</h1>
+    <button type="button" (click)="toggleFavorite()" [attr.aria-pressed]="favorite()">
+      {{ favorite() ? '★ Favorite' : '☆ Add to favorites' }}
+    </button>
+    @if (streams().length > 1 && status() !== 'failed') {
+      <button type="button" (click)="next()">Next stream</button>
+    }
+  </div>
+  @if (current(); as s) {
+    <p class="muted">
+      @if (s.quality) {
+        {{ s.quality }} ·
+      }
+      @if (s.notAlwaysOn) {
+        May not broadcast 24/7 ·
+      }
+      @if (s.geoBlocked) {
+        May be blocked in your country ·
+      }
+      Stream {{ attempt() + 1 }} of {{ streams().length }}
+    </p>
+  }
+} @else if (loading()) {
+  <p class="muted">Loading…</p>
+} @else {
+  <p class="muted">Channel not found. It may be in a language you have not picked.</p>
+}
