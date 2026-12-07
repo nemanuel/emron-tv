@@ -18,6 +18,11 @@ export const routes: Routes = [
     title: 'Watch · Emron TV',
     loadComponent: () => import('./player/player.component').then((m) => m.PlayerComponent),
   },
+  {
+    path: 'about',
+    title: 'About · Emron TV',
+    loadComponent: () => import('./about/about.component').then((m) => m.AboutComponent),
+  },
   // Links from when the channel list lived at /channels.
   { path: 'channels', redirectTo: '' },
   { path: '**', redirectTo: '' },

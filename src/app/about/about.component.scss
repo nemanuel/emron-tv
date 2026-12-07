@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+section {
+  margin-top: 1.75rem;
+
+  h2 {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+a:hover {
+  text-decoration: underline;
+}

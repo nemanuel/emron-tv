@@ -10,7 +10,7 @@
 // Output:
 //   <out>/index.json         languages, countries and categories that have channels
 //   <out>/lang/<code>.json   the channels of one language
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const API = 'https://iptv-org.github.io/api/';
@@ -139,7 +139,9 @@ const [streams, feeds, channels, blocklist, logos, languages, countries, categor
     ].map(getJson),
   );
 
-const blocked = new Set(blocklist.map((b) => b.channel));
+// Channels removed on request (see the About page), on top of iptv-org's own blocklist.
+const removed = JSON.parse(readFileSync(new URL('removed-channels.json', import.meta.url), 'utf8'));
+const blocked = new Set([...blocklist.map((b) => b.channel), ...removed.map((r) => r.channel)]);
 const channelById = new Map(channels.map((c) => [c.id, c]));
 const feedByKey = new Map(feeds.map((f) => [`${f.channel}@${f.id}`, f]));
 const mainFeed = new Map(feeds.filter((f) => f.is_main).map((f) => [f.channel, f]));
