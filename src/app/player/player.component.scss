@@ -1,25 +1,71 @@
+// A full-page dialog over everything, the top bar included.
 :host {
-  display: block;
-  max-width: 1100px;
-  margin: 0 auto;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--bg);
 }
 
-.back {
-  display: inline-block;
-  margin-bottom: 0.75rem;
+header,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+
+  h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
   color: var(--muted);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
 }
 
 .stage {
   position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 0.75rem;
-  overflow: hidden;
   background: #000;
 
   video {
+    display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
   }
 }
 
@@ -47,16 +93,18 @@
   }
 }
 
-.info {
-  display: flex;
+footer {
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
 
-  h1 {
-    flex: 1;
+  p {
     margin: 0;
-    font-size: 1.4rem;
   }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
 }

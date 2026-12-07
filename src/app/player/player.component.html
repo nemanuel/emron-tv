@@ -1,51 +1,74 @@
-<a class="back" routerLink="/">← Channels</a>
+<header>
+  <h1 id="player-title">{{ channel()?.name ?? (loading() ? 'Loading…' : 'Channel not found') }}</h1>
+  <button
+    #closeButton
+    type="button"
+    class="close"
+    aria-label="Close"
+    title="Close"
+    (click)="close()"
+  >
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 3l10 10M13 3L3 13" />
+    </svg>
+  </button>
+</header>
 
 <div class="stage">
   <video #video controls playsinline x-webkit-airplay="allow"></video>
-  @switch (status()) {
-    @case ('loading') {
-      @if (current()) {
-        <div class="overlay">Connecting… stream {{ attempt() + 1 }} of {{ streams().length }}</div>
+  @if (!channel()) {
+    <div class="overlay">
+      @if (loading()) {
+        Loading…
+      } @else {
+        This channel was not found. It may be in a language you have not picked.
       }
-    }
-    @case ('blocked') {
-      <button type="button" class="overlay play" (click)="playClicked()">▶ Play</button>
-    }
-    @case ('failed') {
-      <div class="overlay">
-        <p>This channel is not available right now.</p>
-        <button type="button" (click)="retry()">Try again</button>
-      </div>
+    </div>
+  } @else {
+    @switch (status()) {
+      @case ('loading') {
+        @if (current()) {
+          <div class="overlay">
+            Connecting… stream {{ attempt() + 1 }} of {{ streams().length }}
+          </div>
+        }
+      }
+      @case ('blocked') {
+        <button type="button" class="overlay play" (click)="playClicked()">▶ Play</button>
+      }
+      @case ('failed') {
+        <div class="overlay">
+          <p>This channel is not available right now.</p>
+          <button type="button" (click)="retry()">Try again</button>
+        </div>
+      }
     }
   }
 </div>
 
-@if (channel(); as ch) {
-  <div class="info">
-    <h1>{{ ch.name }}</h1>
-    <button type="button" (click)="toggleFavorite()" [attr.aria-pressed]="favorite()">
-      {{ favorite() ? '★ Favorite' : '☆ Add to favorites' }}
-    </button>
-    @if (streams().length > 1 && status() !== 'failed') {
-      <button type="button" (click)="next()">Next stream</button>
+@if (channel()) {
+  <footer>
+    @if (current(); as s) {
+      <p class="muted">
+        @if (s.quality) {
+          {{ s.quality }} ·
+        }
+        @if (s.notAlwaysOn) {
+          May not broadcast 24/7 ·
+        }
+        @if (s.geoBlocked) {
+          May be blocked in your country ·
+        }
+        Stream {{ attempt() + 1 }} of {{ streams().length }}
+      </p>
     }
-  </div>
-  @if (current(); as s) {
-    <p class="muted">
-      @if (s.quality) {
-        {{ s.quality }} ·
+    <div class="actions">
+      @if (streams().length > 1 && status() !== 'failed') {
+        <button type="button" (click)="next()">Next stream</button>
       }
-      @if (s.notAlwaysOn) {
-        May not broadcast 24/7 ·
-      }
-      @if (s.geoBlocked) {
-        May be blocked in your country ·
-      }
-      Stream {{ attempt() + 1 }} of {{ streams().length }}
-    </p>
-  }
-} @else if (loading()) {
-  <p class="muted">Loading…</p>
-} @else {
-  <p class="muted">Channel not found. It may be in a language you have not picked.</p>
+      <button type="button" (click)="toggleFavorite()" [attr.aria-pressed]="favorite()">
+        {{ favorite() ? '★ Favorite' : '☆ Add to favorites' }}
+      </button>
+    </div>
+  </footer>
 }

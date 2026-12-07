@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -9,7 +10,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Location } from '@angular/common';
+import { Router } from '@angular/router';
 import type Hls from 'hls.js';
 import { Stream } from '../core/catalog.models';
 import { CatalogService } from '../core/catalog.service';
@@ -26,14 +28,22 @@ const nativeHls = (): boolean =>
 
 @Component({
   selector: 'app-player',
-  imports: [RouterLink],
+  host: {
+    role: 'dialog',
+    'aria-modal': 'true',
+    'aria-labelledby': 'player-title',
+    '(keydown.escape)': 'close()',
+  },
   templateUrl: './player.component.html',
   styleUrl: './player.component.scss',
 })
 export class PlayerComponent {
   private readonly catalog = inject(CatalogService);
   private readonly prefs = inject(PrefsService);
+  private readonly location = inject(Location);
+  private readonly router = inject(Router);
   private readonly video = viewChild.required<ElementRef<HTMLVideoElement>>('video');
+  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
 
   /** Route parameter. */
   readonly id = input.required<string>();
@@ -54,6 +64,9 @@ export class PlayerComponent {
   protected readonly current = computed(() => this.streams()[this.attempt()]);
 
   constructor() {
+    // Start keyboard focus inside the dialog, on its close button.
+    afterNextRender(() => this.closeButton().nativeElement.focus());
+
     // Third-party player on a DOM element: effect() is the right tool here.
     effect((onCleanup) => {
       const stream = this.current();
@@ -117,6 +130,14 @@ export class PlayerComponent {
         video.load();
       });
     });
+  }
+
+  /** Back to the page the player was opened from: Channels or Favorites. */
+  protected close(): void {
+    // Angular numbers its history entries; 1 means the app was opened right here, from a link.
+    const opened = (history.state as { navigationId?: number } | null)?.navigationId ?? 1;
+    if (opened > 1) this.location.back();
+    else void this.router.navigateByUrl('/', { replaceUrl: true });
   }
 
   protected next(): void {
