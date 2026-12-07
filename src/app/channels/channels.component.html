@@ -1,4 +1,18 @@
-<div class="pickers">
+<!-- One 4-column grid: the search box across the top, the filters on the row below. -->
+<div class="controls">
+  @if (prefs.isSetUp()) {
+    <mat-form-field class="search" appearance="outline" subscriptSizing="dynamic">
+      <mat-icon matPrefix svgIcon="search" />
+      <input
+        matInput
+        type="search"
+        [placeholder]="'CHANNELS.SEARCH' | translate"
+        [attr.aria-label]="'CHANNELS.SEARCH_LABEL' | translate"
+        [value]="search()"
+        (input)="setSearch($event)"
+      />
+    </mat-form-field>
+  }
   <app-searchable-select
     [label]="'CHANNELS.LANGUAGE' | translate"
     [placeholder]="'CHANNELS.CHOOSE_LANGUAGE' | translate"
@@ -14,34 +28,21 @@
       [selected]="catalog.selectedCountry()"
       (selectedChange)="prefs.setCountry($event)"
     />
-  }
-</div>
-
-@if (prefs.isSetUp()) {
-  <div class="toolbar">
-    <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-icon matPrefix svgIcon="search" />
-      <input
-        matInput
-        type="search"
-        [placeholder]="'CHANNELS.SEARCH' | translate"
-        [attr.aria-label]="'CHANNELS.SEARCH_LABEL' | translate"
-        [value]="search()"
-        (input)="setSearch($event)"
-      />
-    </mat-form-field>
-    <div class="filters">
-      <app-multi-select
-        [label]="'CHANNELS.CATEGORIES' | translate"
-        [placeholder]="'CHANNELS.ALL_CATEGORIES' | translate"
-        [countText]="categoryCount"
-        [options]="categories()"
-        [selected]="selectedCategories()"
-        (selectedChange)="prefs.setCategories($event)"
-      />
-      <span class="count muted">{{
-        'CHANNELS.COUNT' | translate: { count: filtered().length }
-      }}</span>
+    <app-multi-select
+      [label]="'CHANNELS.CATEGORIES' | translate"
+      [placeholder]="'CHANNELS.ALL_CATEGORIES' | translate"
+      [countText]="categoryCount"
+      [options]="categories()"
+      [selected]="selectedCategories()"
+      (selectedChange)="prefs.setCategories($event)"
+    />
+    <div class="tools">
+      <!-- The full text, or only the number when the cell is narrow (full text as a tooltip). -->
+      @let countText = 'CHANNELS.COUNT' | translate: { count: filtered().length };
+      <span class="count muted" [title]="countText">
+        <span class="full">{{ countText }}</span>
+        <span class="short" aria-hidden="true">{{ filtered().length }}</span>
+      </span>
       <div class="view" role="group" [attr.aria-label]="'CHANNELS.VIEW' | translate">
         <button
           mat-icon-button
@@ -65,8 +66,8 @@
         </button>
       </div>
     </div>
-  </div>
-}
+  }
+</div>
 
 @if (!prefs.isSetUp()) {
   <p class="pick">{{ 'CHANNELS.PICK_LANGUAGE' | translate }}</p>

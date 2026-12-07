@@ -1,43 +1,53 @@
-// Two halves: Language and Country take a quarter each above the search box, which takes the
-// left half of the toolbar. The same gap on both rows keeps the edges lined up.
-.pickers,
-.toolbar {
+// One grid: the search box spans all four columns on top; Language, Country, Categories and the
+// count with the view buttons share the row below. Two columns on phones.
+.controls {
   --gap: 0.75rem;
   display: grid;
-  gap: var(--gap);
-}
-
-.pickers {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: var(--gap);
-}
-
-.toolbar {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
+  gap: var(--gap);
   margin-bottom: 1rem;
-
-  mat-form-field {
-    width: 100%;
-  }
 }
 
-.filters {
+.search {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.tools {
   display: flex;
   align-items: center;
   gap: var(--gap);
   min-width: 0;
-
-  app-multi-select {
-    flex: 0 1 220px;
-  }
+  container-type: inline-size;
 }
 
 .count {
   white-space: nowrap;
+
+  .short {
+    display: none;
+  }
 }
 
-// Pushed to the right end of the row; the current view is highlighted.
+// Too narrow for "267 channels" beside the view buttons: show only the number.
+@container (max-width: 230px) {
+  .count {
+    .full {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .short {
+      display: inline;
+    }
+  }
+}
+
+// Pushed to the end of the row; the current view is highlighted.
 .view {
   display: flex;
   flex: none;
@@ -55,16 +65,8 @@
 }
 
 @media (max-width: 640px) {
-  .pickers {
+  .controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .toolbar {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .count {
-    display: none;
   }
 }
 
