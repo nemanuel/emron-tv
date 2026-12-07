@@ -8,7 +8,12 @@
 import { writeFileSync } from 'node:fs';
 
 const BG = '#0f1115'; // same as --bg in src/styles.scss
-const FG = '#e3e3e3';
+// "Sunset": a diagonal gradient across the glyph, top left to bottom right.
+const FROM = '#ffb347';
+const TO = '#ff4f7a';
+
+// In the glyph's own 48 x 48 units, so it spans the drawing (6 to 42) at any size.
+const GRADIENT = `<defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="42" y2="42"><stop offset="0" stop-color="${FROM}"/><stop offset="1" stop-color="${TO}"/></linearGradient></defs>`;
 
 // tv_guide, 48 x 48; the drawing spans 6 to 42.
 const TV_GUIDE =
@@ -20,8 +25,9 @@ function icon(background, size) {
   const scale = size / 36;
   const offset = 256 - 24 * scale;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  ${GRADIENT}
   ${background}
-  <path transform="translate(${offset} ${offset}) scale(${scale})" fill="${FG}" d="${TV_GUIDE}"/>
+  <path transform="translate(${offset} ${offset}) scale(${scale})" fill="url(#fg)" d="${TV_GUIDE}"/>
 </svg>
 `;
 }
@@ -35,5 +41,5 @@ writeFileSync('public/icons/maskable.svg', icon(square, 270));
 writeFileSync('public/icons/small.svg', icon(rounded, 360));
 writeFileSync(
   'public/icons/logo.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="${FG}"><path d="${TV_GUIDE}"/></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${GRADIENT}<path fill="url(#fg)" d="${TV_GUIDE}"/></svg>\n`,
 );
