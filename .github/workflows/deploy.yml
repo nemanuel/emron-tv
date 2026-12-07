@@ -29,7 +29,8 @@ jobs:
       - name: Build catalog (checks every stream)
         run: node scripts/build-catalog.mjs --check
       - name: Build app
-        run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+        # Served from the root of its own domain, tv.emron.app (set under Settings → Pages).
+        run: npx ng build --base-href /
       # GitHub Pages answers unknown paths with 404.html; a copy of index.html lets the app
       # start on any clean URL (e.g. a reloaded /watch/<id>).
       - name: Add SPA fallback

@@ -14,7 +14,8 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const API = 'https://iptv-org.github.io/api/';
-const ORIGIN = 'https://nemanuel.github.io';
+// The site's address: streams are checked for CORS headers that allow it.
+const ORIGIN = 'https://tv.emron.app';
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 const TIMEOUT = 12_000;

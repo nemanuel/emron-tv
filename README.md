@@ -4,7 +4,7 @@ A simple, installable web app for watching free TV channels from around the worl
 Pick a language, narrow it down by country or category if you like, and keep a list of favorites.
 You never have to enter a playlist or feed URL.
 
-**Open it:** https://nemanuel.github.io/emron-tv/
+**Open it:** https://tv.emron.app
 
 - Runs in any modern browser and installs as an app (PWA) on Windows, macOS, Linux, Android, iPhone and iPad.
 - Channels come from the community-maintained [iptv-org](https://github.com/iptv-org/iptv) lists.
