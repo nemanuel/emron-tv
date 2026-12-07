@@ -108,3 +108,14 @@ footer {
   gap: 0.5rem;
   margin-left: auto;
 }
+
+.star {
+  width: 2.6rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+
+  &.on {
+    color: var(--star);
+  }
+}

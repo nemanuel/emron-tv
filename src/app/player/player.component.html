@@ -66,8 +66,16 @@
       @if (streams().length > 1 && status() !== 'failed') {
         <button type="button" (click)="next()">Next stream</button>
       }
-      <button type="button" (click)="toggleFavorite()" [attr.aria-pressed]="favorite()">
-        {{ favorite() ? '★ Favorite' : '☆ Add to favorites' }}
+      <button
+        type="button"
+        class="star"
+        [class.on]="favorite()"
+        [attr.aria-pressed]="favorite()"
+        [attr.aria-label]="favorite() ? 'Remove from favorites' : 'Add to favorites'"
+        [title]="favorite() ? 'Remove from favorites' : 'Add to favorites'"
+        (click)="toggleFavorite()"
+      >
+        {{ favorite() ? '★' : '☆' }}
       </button>
     </div>
   </footer>
