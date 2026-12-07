@@ -1,10 +1,12 @@
 <header class="bar">
-  <a class="brand" routerLink="/channels">
+  <a class="brand" routerLink="/">
     <img src="icons/icon-96.png" alt="" width="40" height="40" />
     Emron TV
   </a>
   <nav>
-    <a routerLink="/channels" routerLinkActive="active">Channels</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Channels</a
+    >
     <a routerLink="/favorites" routerLinkActive="active">Favorites</a>
   </nav>
 </header>

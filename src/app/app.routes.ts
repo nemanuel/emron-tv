@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'channels' },
   {
-    path: 'channels',
+    path: '',
+    pathMatch: 'full',
     title: 'Channels · Emron TV',
     loadComponent: () => import('./channels/channels.component').then((m) => m.ChannelsComponent),
   },
@@ -18,5 +18,7 @@ export const routes: Routes = [
     title: 'Watch · Emron TV',
     loadComponent: () => import('./player/player.component').then((m) => m.PlayerComponent),
   },
-  { path: '**', redirectTo: 'channels' },
+  // Links from when the channel list lived at /channels.
+  { path: 'channels', redirectTo: '' },
+  { path: '**', redirectTo: '' },
 ];
