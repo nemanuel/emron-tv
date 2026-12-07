@@ -1,30 +1,14 @@
-<button
-  type="button"
-  class="trigger"
-  [class.active]="selected().length > 0"
-  [attr.aria-expanded]="open()"
-  aria-haspopup="true"
-  (click)="open.set(!open())"
->
-  <span class="text">{{ buttonText() }}</span>
-  <span class="caret" aria-hidden="true">▾</span>
-</button>
-
-@if (open()) {
-  <div class="panel" role="group" [attr.aria-label]="label()">
-    <ul>
-      @for (item of items(); track item.id) {
-        <li>
-          <label [class.picked]="item.picked">
-            <input type="checkbox" [checked]="item.picked" (change)="toggle(item.id)" />
-            {{ item.name }}
-          </label>
-        </li>
-      }
-    </ul>
-    <div class="footer">
-      <button type="button" [disabled]="!selected().length" (click)="clear()">Clear</button>
-      <button type="button" class="primary" (click)="open.set(false)">Done</button>
-    </div>
-  </div>
-}
+<mat-form-field appearance="outline" subscriptSizing="dynamic" floatLabel="always">
+  <mat-label>{{ label() }}</mat-label>
+  <mat-select
+    multiple
+    [placeholder]="allText()"
+    [value]="selected()"
+    (selectionChange)="changed($event)"
+  >
+    <mat-select-trigger>{{ summary() }}</mat-select-trigger>
+    @for (option of options(); track option.id) {
+      <mat-option [value]="option.id">{{ option.name }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

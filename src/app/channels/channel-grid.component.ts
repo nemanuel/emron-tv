@@ -1,4 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { MatIconButton } from '@angular/material/button';
+import { MatRipple } from '@angular/material/core';
+import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { CatalogChannel } from '../core/catalog.models';
 import { CatalogService } from '../core/catalog.service';
@@ -7,7 +10,7 @@ import { ChannelView, PrefsService } from '../core/prefs.service';
 /** Channels as tiles or as a list, each with a favorite star. */
 @Component({
   selector: 'app-channel-grid',
-  imports: [RouterLink],
+  imports: [RouterLink, MatIconButton, MatIcon, MatRipple],
   templateUrl: './channel-grid.component.html',
   styleUrl: './channel-grid.component.scss',
   host: {

@@ -1,16 +1,7 @@
 <header>
   <h1 id="player-title">{{ channel()?.name ?? (loading() ? 'Loading…' : 'Channel not found') }}</h1>
-  <button
-    #closeButton
-    type="button"
-    class="close"
-    aria-label="Close"
-    title="Close"
-    (click)="close()"
-  >
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3 3l10 10M13 3L3 13" />
-    </svg>
+  <button #closeButton mat-icon-button aria-label="Close" title="Close" (click)="close()">
+    <mat-icon svgIcon="close" />
   </button>
 </header>
 
@@ -34,12 +25,17 @@
         }
       }
       @case ('blocked') {
-        <button type="button" class="overlay play" (click)="playClicked()">▶ Play</button>
+        <div class="overlay">
+          <button mat-fab extended (click)="playClicked()">
+            <mat-icon svgIcon="play_arrow" />
+            Play
+          </button>
+        </div>
       }
       @case ('failed') {
         <div class="overlay">
           <p>This channel is not available right now.</p>
-          <button type="button" (click)="retry()">Try again</button>
+          <button mat-flat-button (click)="retry()">Try again</button>
         </div>
       }
     }
@@ -64,10 +60,13 @@
     }
     <div class="actions">
       @if (streams().length > 1 && status() !== 'failed') {
-        <button type="button" (click)="next()">Next stream</button>
+        <button mat-stroked-button (click)="next()">
+          <mat-icon svgIcon="skip_next" />
+          Next stream
+        </button>
       }
       <button
-        type="button"
+        mat-icon-button
         class="star"
         [class.on]="favorite()"
         [attr.aria-pressed]="favorite()"
@@ -75,7 +74,7 @@
         [title]="favorite() ? 'Remove from favorites' : 'Add to favorites'"
         (click)="toggleFavorite()"
       >
-        {{ favorite() ? '★' : '☆' }}
+        <mat-icon [svgIcon]="favorite() ? 'star_filled' : 'star'" />
       </button>
     </div>
   </footer>

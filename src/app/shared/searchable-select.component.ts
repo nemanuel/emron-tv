@@ -1,15 +1,13 @@
+import { Component, ElementRef, computed, input, model, signal, viewChild } from '@angular/core';
 import {
-  Component,
-  ElementRef,
-  afterRenderEffect,
-  computed,
-  inject,
-  input,
-  linkedSignal,
-  model,
-  signal,
-  viewChild,
-} from '@angular/core';
+  MatAutocomplete,
+  MatAutocompleteSelectedEvent,
+  MatAutocompleteTrigger,
+} from '@angular/material/autocomplete';
+import { MatOption } from '@angular/material/core';
+import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
 
 export interface SearchableOption {
   id: string;
@@ -18,31 +16,36 @@ export interface SearchableOption {
   hint?: string;
 }
 
-let nextId = 0;
-
-/** A single-choice dropdown with a search box, for long option lists. */
+/**
+ * A single choice from a long list: a Material field that shows the picked name and filters the
+ * list as you type.
+ */
 @Component({
   selector: 'app-searchable-select',
+  imports: [
+    MatFormField,
+    MatLabel,
+    MatSuffix,
+    MatInput,
+    MatIcon,
+    MatAutocomplete,
+    MatAutocompleteTrigger,
+    MatOption,
+  ],
   templateUrl: './searchable-select.component.html',
   styleUrl: './searchable-select.component.scss',
-  host: {
-    '(document:click)': 'closeIfOutside($event)',
-  },
 })
 export class SearchableSelectComponent {
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly searchBox = viewChild<ElementRef<HTMLInputElement>>('searchBox');
-  private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
+  private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
 
-  /** Accessible name, e.g. "Language". */
+  /** The field's label, e.g. "Language". */
   readonly label = input.required<string>();
-  /** Shown on the button when nothing is picked. */
+  /** Shown in the field when nothing is picked. */
   readonly placeholder = input('Choose…');
   readonly options = input.required<SearchableOption[]>();
   readonly selected = model('');
 
-  protected readonly listId = `searchable-select-${nextId++}`;
-  protected readonly open = signal(false);
+  /** What has been typed since the list opened; empty shows every option. */
   protected readonly query = signal('');
 
   protected readonly selectedName = computed(
@@ -54,77 +57,27 @@ export class SearchableSelectComponent {
     return q ? this.options().filter((o) => o.name.toLowerCase().includes(q)) : this.options();
   });
 
-  /** Keyboard-highlighted option; starts on the picked one, or the first match. */
-  protected readonly active = linkedSignal(() => {
-    const list = this.filtered();
-    const picked = list.findIndex((o) => o.id === this.selected());
-    return picked >= 0 && !this.query() ? picked : 0;
-  });
+  /** The autocomplete writes this into the field when an option is picked. */
+  protected readonly displayName = (id: string | null): string =>
+    this.options().find((o) => o.id === id)?.name ?? '';
 
-  protected readonly activeId = computed(() => {
-    const option = this.filtered()[this.active()];
-    return option ? `${this.listId}-${option.id}` : null;
-  });
-
-  constructor() {
-    // Focus the search box when the panel opens, and keep the highlighted option in view.
-    afterRenderEffect(() => {
-      if (!this.open()) return;
-      this.searchBox()?.nativeElement.focus();
-      const id = this.activeId();
-      if (id) document.getElementById(id)?.scrollIntoView({ block: 'nearest' });
-    });
+  protected opened(): void {
+    // Start from the whole list, with the current name selected so typing replaces it.
+    this.query.set('');
+    this.input().nativeElement.select();
   }
 
-  protected toggle(): void {
-    if (this.open()) this.close();
-    else {
-      this.query.set('');
-      this.open.set(true);
-    }
-  }
-
-  protected pick(id: string): void {
-    this.selected.set(id);
-    this.close();
-  }
-
-  protected setQuery(event: Event): void {
+  protected typed(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
   }
 
-  protected onKeydown(event: KeyboardEvent): void {
-    const count = this.filtered().length;
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        if (count) this.active.update((i) => (i + 1) % count);
-        break;
-      case 'ArrowUp':
-        event.preventDefault();
-        if (count) this.active.update((i) => (i - 1 + count) % count);
-        break;
-      case 'Enter': {
-        event.preventDefault();
-        const option = this.filtered()[this.active()];
-        if (option) this.pick(option.id);
-        break;
-      }
-      case 'Escape':
-        event.preventDefault();
-        this.close();
-        break;
-    }
+  protected picked(event: MatAutocompleteSelectedEvent): void {
+    this.selected.set(event.option.value as string);
   }
 
-  protected closeIfOutside(event: Event): void {
-    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) {
-      this.open.set(false);
-    }
-  }
-
-  private close(): void {
-    this.open.set(false);
-    this.trigger().nativeElement.focus();
+  protected closed(): void {
+    // Left without picking: show the current choice again instead of the half-typed text.
+    this.query.set('');
+    this.input().nativeElement.value = this.selectedName();
   }
 }

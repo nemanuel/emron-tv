@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--mat-sys-corner-medium);
+  background: var(--mat-sys-surface-container);
+
+  mat-icon {
+    color: var(--muted);
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  p {
+    font: var(--mat-sys-body-medium);
+  }
+}
+
+@media (max-width: 640px) {
+  .setting {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    mat-form-field {
+      grid-column: 1 / -1;
+    }
+  }
+}

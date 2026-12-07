@@ -23,6 +23,11 @@ export const routes: Routes = [
     title: 'About · Emron TV',
     loadComponent: () => import('./about/about.component').then((m) => m.AboutComponent),
   },
+  {
+    path: 'settings',
+    title: 'Settings · Emron TV',
+    loadComponent: () => import('./settings/settings.component').then((m) => m.SettingsComponent),
+  },
   // Links from when the channel list lived at /channels.
   { path: 'channels', redirectTo: '' },
   { path: '**', redirectTo: '' },

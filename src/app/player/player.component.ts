@@ -11,6 +11,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { Location } from '@angular/common';
+import { MatButton, MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import type Hls from 'hls.js';
 import { Stream } from '../core/catalog.models';
@@ -28,6 +30,7 @@ const nativeHls = (): boolean =>
 
 @Component({
   selector: 'app-player',
+  imports: [MatIconButton, MatButton, MatFabButton, MatIcon],
   host: {
     role: 'dialog',
     'aria-modal': 'true',
@@ -43,7 +46,9 @@ export class PlayerComponent {
   private readonly location = inject(Location);
   private readonly router = inject(Router);
   private readonly video = viewChild.required<ElementRef<HTMLVideoElement>>('video');
-  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
+  private readonly closeButton = viewChild.required('closeButton', {
+    read: ElementRef<HTMLButtonElement>,
+  });
 
   /** Route parameter. */
   readonly id = input.required<string>();

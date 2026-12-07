@@ -1,76 +1,8 @@
 :host {
-  position: relative;
-  display: inline-block;
-  /* Fixed, so the button does not jump as the picked categories change. */
-  width: var(--multi-select-width, 200px);
+  display: block;
+  min-width: 0;
 }
 
-.trigger {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+mat-form-field {
   width: 100%;
-
-  &.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-}
-
-.text {
-  flex: 1;
-  overflow: hidden;
-  text-align: start;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.caret {
-  color: var(--muted);
-}
-
-.panel {
-  position: absolute;
-  top: calc(100% + 0.35rem);
-  right: 0;
-  left: 0;
-  z-index: 20;
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  background: var(--surface);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
-
-  ul {
-    max-height: 55vh;
-    margin: 0;
-    padding: 0.35rem;
-    overflow-y: auto;
-    list-style: none;
-  }
-
-  label {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.45rem 0.6rem;
-    border-radius: 0.4rem;
-    cursor: pointer;
-
-    &:hover {
-      background: var(--logo-bg);
-    }
-
-    &.picked {
-      color: var(--text);
-      font-weight: 600;
-    }
-  }
-}
-
-.footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  border-top: 1px solid var(--border);
 }

@@ -1,15 +1,49 @@
-:root {
+@use '@angular/material' as mat;
+
+// Material 3, dark, in the logo's amber-to-pink colours. The system font is used instead of
+// Roboto, so no font is fetched from Google.
+html {
   color-scheme: dark;
-  --bg: #0f1115;
-  --surface: #171a21;
-  --border: #2a2f3a;
-  --text: #eef1f6;
-  --muted: #9aa3b2;
-  --accent: #4f8cff;
-  --accent-soft: rgb(79 140 255 / 0.18);
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: mat.$orange-palette,
+        tertiary: mat.$rose-palette,
+      ),
+      typography: (
+        plain-family: (
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          'Noto Sans Arabic',
+          sans-serif,
+        ),
+        brand-family: (
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          'Noto Sans Arabic',
+          sans-serif,
+        ),
+      ),
+      density: 0,
+    )
+  );
+
+  // The app's own names for the Material system colours.
+  --bg: var(--mat-sys-surface);
+  --surface: var(--mat-sys-surface-container);
+  --border: var(--mat-sys-outline-variant);
+  --text: var(--mat-sys-on-surface);
+  --muted: var(--mat-sys-on-surface-variant);
+  --accent: var(--mat-sys-primary);
+  --accent-soft: var(--mat-sys-secondary-container);
+  --logo-bg: var(--mat-sys-surface-container-highest);
   --star: #ffc940;
-  --error: #ff6b6b;
-  --logo-bg: #222733;
+  --error: var(--mat-sys-error);
 }
 
 *,
@@ -22,14 +56,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    'Noto Sans Arabic',
-    sans-serif;
-  line-height: 1.4;
+  font: var(--mat-sys-body-large);
 }
 
 a {
@@ -38,44 +65,13 @@ a {
 }
 
 h1 {
-  font-size: 1.6rem;
-  margin: 0.5rem 0;
+  margin: 0.5rem 0 1rem;
+  font: var(--mat-sys-headline-small);
 }
 
 h2 {
-  font-size: 1.1rem;
   margin: 0 0 0.5rem;
-}
-
-input[type='search'],
-select,
-button {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.9rem;
-}
-
-button {
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    border-color: var(--accent);
-  }
-
-  &:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-}
-
-button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-weight: 600;
+  font: var(--mat-sys-title-medium);
 }
 
 :focus-visible {
@@ -89,4 +85,20 @@ button.primary {
 
 .error {
   color: var(--error);
+}
+
+// Options of the searchable selects (in an overlay, so styled here): name left, count right.
+.mat-mdc-option .mdc-list-item__primary-text:has(> .option) {
+  width: 100%;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  .hint {
+    color: var(--muted);
+    font: var(--mat-sys-label-medium);
+  }
 }

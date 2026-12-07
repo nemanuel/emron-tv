@@ -1,7 +1,12 @@
 <ul class="grid">
   @for (item of items(); track item.channel.id) {
     <li class="card">
-      <a class="open" [routerLink]="['/watch', item.channel.id]" [title]="item.channel.name">
+      <a
+        class="open"
+        matRipple
+        [routerLink]="['/watch', item.channel.id]"
+        [title]="item.channel.name"
+      >
         <span class="logo">
           @if (item.channel.logo) {
             <!-- Remote logos of unknown size: NgOptimizedImage needs fixed dimensions or a loader. -->
@@ -16,7 +21,7 @@
         </span>
       </a>
       <button
-        type="button"
+        mat-icon-button
         class="star"
         [class.on]="item.favorite"
         [attr.aria-pressed]="item.favorite"
@@ -25,7 +30,7 @@
         "
         (click)="toggleFavorite(item.channel)"
       >
-        {{ item.favorite ? '★' : '☆' }}
+        <mat-icon [svgIcon]="item.favorite ? 'star_filled' : 'star'" />
       </button>
     </li>
   }

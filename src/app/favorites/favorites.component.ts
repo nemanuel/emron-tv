@@ -1,4 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
+import { MatIconButton } from '@angular/material/button';
+import { MatRipple } from '@angular/material/core';
+import { MatIcon } from '@angular/material/icon';
+import { MatProgressBar } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
 import { CatalogChannel } from '../core/catalog.models';
 import { CatalogService, byName } from '../core/catalog.service';
@@ -15,7 +19,7 @@ interface FavoriteItem {
  */
 @Component({
   selector: 'app-favorites',
-  imports: [RouterLink],
+  imports: [RouterLink, MatIconButton, MatIcon, MatRipple, MatProgressBar],
   templateUrl: './favorites.component.html',
   styleUrl: './favorites.component.scss',
 })

@@ -1,9 +1,9 @@
 <h1>Favorites</h1>
 
 @if (catalog.loading() && !total()) {
-  <p class="muted">Loading…</p>
+  <mat-progress-bar mode="indeterminate" />
 } @else if (!total()) {
-  <p class="muted">No favorites yet. Tap ☆ on a channel to add it here.</p>
+  <p class="muted">No favorites yet. Tap the star on a channel to add it here.</p>
 } @else {
   @for (language of groups(); track language.lang) {
     <section class="language">
@@ -13,7 +13,7 @@
         <ol class="list">
           @for (item of country.items; track item.channel.id) {
             <li>
-              <a class="open" [routerLink]="['/watch', item.channel.id]">
+              <a class="open" matRipple [routerLink]="['/watch', item.channel.id]">
                 <span class="logo">
                   @if (item.channel.logo) {
                     <img
@@ -29,11 +29,12 @@
                 <span class="name">{{ item.channel.name }}</span>
               </a>
               <button
-                type="button"
-                [attr.aria-label]="'Remove: ' + item.channel.name"
+                mat-icon-button
+                [attr.aria-label]="'Remove from favorites: ' + item.channel.name"
+                title="Remove from favorites"
                 (click)="remove(item)"
               >
-                ✕
+                <mat-icon svgIcon="close" />
               </button>
             </li>
           }

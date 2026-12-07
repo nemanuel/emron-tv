@@ -1,55 +1,35 @@
-import { Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
+import { Component, computed, input, model } from '@angular/core';
+import { MatOption } from '@angular/material/core';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatSelect, MatSelectChange, MatSelectTrigger } from '@angular/material/select';
 
 export interface SelectOption {
   id: string;
   name: string;
 }
 
-/** A dropdown of checkboxes. Nothing picked means no filter. */
+/** A Material select with checkboxes. Nothing picked means no filter. */
 @Component({
   selector: 'app-multi-select',
+  imports: [MatFormField, MatLabel, MatSelect, MatSelectTrigger, MatOption],
   templateUrl: './multi-select.component.html',
   styleUrl: './multi-select.component.scss',
-  host: {
-    '(document:click)': 'closeIfOutside($event)',
-    '(keydown.escape)': 'open.set(false)',
-  },
 })
 export class MultiSelectComponent {
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  /** Shown on the button, e.g. "Categories". */
+  /** The field's label, e.g. "Categories". */
   readonly label = input.required<string>();
   readonly options = input.required<SelectOption[]>();
   readonly selected = model<string[]>([]);
 
-  protected readonly open = signal(false);
+  protected readonly allText = computed(() => `All ${this.label().toLowerCase()}`);
 
-  protected readonly items = computed(() => {
-    const picked = new Set(this.selected());
-    return this.options().map((o) => ({ ...o, picked: picked.has(o.id) }));
-  });
-
-  protected readonly buttonText = computed(() => {
-    const picked = this.items().filter((i) => i.picked);
-    if (!picked.length) return `All ${this.label().toLowerCase()}`;
+  protected readonly summary = computed(() => {
+    const picked = this.options().filter((o) => this.selected().includes(o.id));
     if (picked.length === 1) return picked[0].name;
-    return `${this.label()} (${picked.length})`;
+    return `${picked.length} ${this.label().toLowerCase()}`;
   });
 
-  protected toggle(id: string): void {
-    this.selected.update((list) =>
-      list.includes(id) ? list.filter((x) => x !== id) : [...list, id],
-    );
-  }
-
-  protected clear(): void {
-    this.selected.set([]);
-  }
-
-  protected closeIfOutside(event: Event): void {
-    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) {
-      this.open.set(false);
-    }
+  protected changed(event: MatSelectChange): void {
+    this.selected.set(event.value as string[]);
   }
 }

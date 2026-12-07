@@ -10,10 +10,6 @@
 .pickers {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: var(--gap);
-
-  app-searchable-select {
-    --searchable-select-width: 100%;
-  }
 }
 
 .toolbar {
@@ -21,9 +17,8 @@
   align-items: center;
   margin-bottom: 1rem;
 
-  input {
+  mat-form-field {
     width: 100%;
-    min-width: 0;
   }
 }
 
@@ -34,8 +29,19 @@
   min-width: 0;
 
   app-multi-select {
-    flex: none;
+    flex: 0 1 220px;
   }
+}
+
+.count {
+  white-space: nowrap;
+}
+
+// Pushed to the right end of the row, as tall as the fields beside it.
+mat-button-toggle-group {
+  flex: none;
+  margin-left: auto;
+  --mat-button-toggle-height: 56px;
 }
 
 @media (max-width: 640px) {
@@ -46,41 +52,7 @@
   .toolbar {
     grid-template-columns: minmax(0, 1fr);
   }
-}
 
-.count {
-  white-space: nowrap;
-}
-
-// Pushed to the right end of the row.
-.views {
-  display: flex;
-  gap: 0.25rem;
-  margin-left: auto;
-
-  button {
-    display: grid;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    padding: 0;
-    color: var(--muted);
-
-    &.on {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--text);
-    }
-  }
-
-  svg {
-    width: 16px;
-    height: 16px;
-    fill: currentColor;
-  }
-}
-
-@media (max-width: 520px) {
   .count {
     display: none;
   }
@@ -93,6 +65,6 @@
 
 .pick {
   margin-top: 2rem;
-  font-size: 1.1rem;
+  font: var(--mat-sys-title-medium);
   text-align: center;
 }

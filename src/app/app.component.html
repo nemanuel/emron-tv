@@ -1,15 +1,52 @@
-<header class="bar">
+<mat-toolbar class="top">
   <a class="brand" routerLink="/">
     <img src="icons/logo.svg" alt="Emron TV" width="40" height="40" />
   </a>
-  <nav>
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
-      >Channels</a
-    >
-    <a routerLink="/favorites" routerLinkActive="active">Favorites</a>
-    <a routerLink="/about" routerLinkActive="active">About</a>
-  </nav>
-</header>
+  <span class="spacer"></span>
+  <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="More">
+    <mat-icon svgIcon="more_vert" />
+  </button>
+  <mat-menu #menu="matMenu" xPosition="before">
+    <a mat-menu-item routerLink="/settings">
+      <mat-icon svgIcon="settings" />
+      <span>Settings</span>
+    </a>
+    <a mat-menu-item routerLink="/about">
+      <mat-icon svgIcon="info" />
+      <span>About</span>
+    </a>
+  </mat-menu>
+</mat-toolbar>
+
 <main>
   <router-outlet />
 </main>
+
+<!-- Material 3 navigation bar: icon in a pill that fills in when active, label below. -->
+<nav class="bottom" aria-label="Main">
+  <a
+    matRipple
+    routerLink="/"
+    routerLinkActive="active"
+    #channels="routerLinkActive"
+    [routerLinkActiveOptions]="{ exact: true }"
+    [attr.aria-current]="channels.isActive ? 'page' : null"
+  >
+    <span class="indicator">
+      <mat-icon [svgIcon]="channels.isActive ? 'live_tv_filled' : 'live_tv'" />
+    </span>
+    <span class="label">Channels</span>
+  </a>
+  <a
+    matRipple
+    routerLink="/favorites"
+    routerLinkActive="active"
+    #favorites="routerLinkActive"
+    [attr.aria-current]="favorites.isActive ? 'page' : null"
+  >
+    <span class="indicator">
+      <mat-icon [svgIcon]="favorites.isActive ? 'star_filled' : 'star'" />
+    </span>
+    <span class="label">Favorites</span>
+  </a>
+</nav>

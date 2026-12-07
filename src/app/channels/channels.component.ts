@@ -1,4 +1,9 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
+import { MatFormField, MatPrefix } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+import { MatProgressBar } from '@angular/material/progress-bar';
 import { CatalogService, byName } from '../core/catalog.service';
 import { PrefsService } from '../core/prefs.service';
 import { InViewDirective } from '../shared/in-view.directive';
@@ -11,7 +16,19 @@ const PAGE = 120;
 /** Channels in the picked language and country, filtered by search and categories. */
 @Component({
   selector: 'app-channels',
-  imports: [ChannelGridComponent, MultiSelectComponent, SearchableSelectComponent, InViewDirective],
+  imports: [
+    ChannelGridComponent,
+    MultiSelectComponent,
+    SearchableSelectComponent,
+    InViewDirective,
+    MatFormField,
+    MatPrefix,
+    MatInput,
+    MatIcon,
+    MatButtonToggleGroup,
+    MatButtonToggle,
+    MatProgressBar,
+  ],
   templateUrl: './channels.component.html',
   styleUrl: './channels.component.scss',
 })

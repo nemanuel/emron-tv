@@ -1,52 +1,34 @@
-<button
-  #trigger
-  type="button"
-  class="trigger"
-  [class.empty]="!selectedName()"
-  [attr.aria-label]="label() + ': ' + (selectedName() || placeholder())"
-  [attr.aria-expanded]="open()"
-  aria-haspopup="listbox"
-  (click)="toggle()"
->
-  <span class="text">{{ selectedName() || placeholder() }}</span>
-  <span class="caret" aria-hidden="true">▾</span>
-</button>
-
-@if (open()) {
-  <div class="panel">
-    <input
-      #searchBox
-      type="search"
-      role="combobox"
-      autocomplete="off"
-      [attr.aria-label]="'Search ' + label().toLowerCase()"
-      [attr.aria-controls]="listId"
-      [attr.aria-activedescendant]="activeId()"
-      aria-expanded="true"
-      [placeholder]="'Search ' + label().toLowerCase()"
-      [value]="query()"
-      (input)="setQuery($event)"
-      (keydown)="onKeydown($event)"
-    />
-    <ul role="listbox" [id]="listId" [attr.aria-label]="label()">
-      @for (option of filtered(); track option.id; let i = $index) {
-        <li
-          role="option"
-          [id]="listId + '-' + option.id"
-          [attr.aria-selected]="option.id === selected()"
-          [class.active]="i === active()"
-          [class.picked]="option.id === selected()"
-          (click)="pick(option.id)"
-          (mousemove)="active.set(i)"
-        >
+<mat-form-field appearance="outline" subscriptSizing="dynamic" floatLabel="always">
+  <mat-label>{{ label() }}</mat-label>
+  <input
+    #input
+    matInput
+    type="text"
+    autocomplete="off"
+    [placeholder]="placeholder()"
+    [value]="selectedName()"
+    [matAutocomplete]="list"
+    (input)="typed($event)"
+  />
+  <mat-icon matSuffix svgIcon="arrow_drop_down" />
+  <mat-autocomplete
+    #list
+    [displayWith]="displayName"
+    (opened)="opened()"
+    (closed)="closed()"
+    (optionSelected)="picked($event)"
+  >
+    @for (option of filtered(); track option.id) {
+      <mat-option [value]="option.id">
+        <span class="option">
           <span class="name">{{ option.name }}</span>
           @if (option.hint) {
             <span class="hint">{{ option.hint }}</span>
           }
-        </li>
-      } @empty {
-        <li class="none">No match for “{{ query() }}”</li>
-      }
-    </ul>
-  </div>
-}
+        </span>
+      </mat-option>
+    } @empty {
+      <mat-option disabled>No matches</mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>
