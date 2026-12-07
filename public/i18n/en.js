@@ -76,7 +76,12 @@
 		"WATCH": "Watch"
 	},
 	"SETTINGS": {
+		"APPEARANCE": "Appearance",
+		"APPEARANCE_HINT": "Light, dark, or follow your device’s setting.",
 		"APP_LANGUAGE": "App language",
-		"APP_LANGUAGE_HINT": "The language of menus, buttons and labels in the app."
+		"APP_LANGUAGE_HINT": "The language of menus, buttons and labels in the app.",
+		"DARK": "Dark",
+		"LIGHT": "Light",
+		"SYSTEM": "System"
 	}
 }

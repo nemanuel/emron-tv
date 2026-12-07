@@ -76,7 +76,12 @@
 		"WATCH": "Regarder"
 	},
 	"SETTINGS": {
+		"APPEARANCE": "Apparence",
+		"APPEARANCE_HINT": "Clair, sombre ou selon le réglage de votre appareil.",
 		"APP_LANGUAGE": "Langue de l’application",
-		"APP_LANGUAGE_HINT": "La langue des menus, des boutons et des libellés de l’application."
+		"APP_LANGUAGE_HINT": "La langue des menus, des boutons et des libellés de l’application.",
+		"DARK": "Sombre",
+		"LIGHT": "Clair",
+		"SYSTEM": "Système"
 	}
 }

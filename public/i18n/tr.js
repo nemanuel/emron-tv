@@ -76,7 +76,12 @@
 		"WATCH": "İzle"
 	},
 	"SETTINGS": {
+		"APPEARANCE": "Görünüm",
+		"APPEARANCE_HINT": "Açık, koyu veya cihazınızın ayarına göre.",
 		"APP_LANGUAGE": "Uygulama dili",
-		"APP_LANGUAGE_HINT": "Uygulamadaki menülerin, düğmelerin ve etiketlerin dili."
+		"APP_LANGUAGE_HINT": "Uygulamadaki menülerin, düğmelerin ve etiketlerin dili.",
+		"DARK": "Koyu",
+		"LIGHT": "Açık",
+		"SYSTEM": "Sistem"
 	}
 }

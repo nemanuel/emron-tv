@@ -14,6 +14,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
 import { I18n } from './core/i18n.service';
+import { ThemeService } from './core/theme.service';
 import { TranslatedTitleStrategy } from './core/title.strategy';
 import { UI_ICONS } from './core/ui-icons';
 
@@ -48,7 +49,8 @@ export const appConfig: ApplicationConfig = {
         // Trusted: generated at build time from the Material Symbols package, not user input.
         registry.addSvgIconLiteral(name, sanitizer.bypassSecurityTrustHtml(svg));
       }
-      // Load the interface language before the first render.
+      // Apply the saved light/dark mode, and load the interface language before the first render.
+      inject(ThemeService);
       return inject(I18n).init();
     }),
   ],

@@ -20,3 +20,25 @@
     </mat-select>
   </mat-form-field>
 </section>
+
+<section class="setting">
+  <mat-icon svgIcon="contrast" aria-hidden="true" />
+  <div class="text">
+    <h2 id="appearance">{{ 'SETTINGS.APPEARANCE' | translate }}</h2>
+    <p class="muted">{{ 'SETTINGS.APPEARANCE_HINT' | translate }}</p>
+  </div>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-select
+      aria-labelledby="appearance"
+      [value]="theme.mode()"
+      (selectionChange)="theme.mode.set($event.value)"
+    >
+      @for (mode of modes; track mode.value) {
+        <mat-option [value]="mode.value">
+          <mat-icon [svgIcon]="mode.icon" />
+          {{ mode.label | translate }}
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</section>

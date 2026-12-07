@@ -9,6 +9,7 @@ export const LANGUAGES = [
   { code: 'de', native: 'Deutsch' },
   { code: 'es', native: 'Español' },
   { code: 'fr', native: 'Français' },
+  { code: 'sv', native: 'Svenska' },
   { code: 'tr', native: 'Türkçe' },
 ] as const;
 export type LanguageCode = (typeof LANGUAGES)[number]['code'];

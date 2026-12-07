@@ -61,9 +61,9 @@
   height: 44px;
   overflow: hidden;
   border-radius: 0.35rem;
-  background: var(--logo-bg);
+  background: var(--logo-box);
   font-weight: 700;
-  color: var(--muted);
+  color: var(--logo-box-text);
 
   // Absolute, so a large logo can never stretch or spill out of the square.
   img {

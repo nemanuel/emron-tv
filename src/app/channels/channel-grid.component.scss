@@ -38,7 +38,7 @@
   aspect-ratio: 16 / 9;
   margin-bottom: 0.25rem;
   border-radius: 0.5rem;
-  background: var(--logo-bg);
+  background: var(--logo-box);
 
   img {
     position: absolute;
@@ -51,7 +51,7 @@
 
 .initial {
   font: var(--mat-sys-headline-medium);
-  color: var(--muted);
+  color: var(--logo-box-text);
 }
 
 .text {

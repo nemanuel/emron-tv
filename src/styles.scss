@@ -1,13 +1,14 @@
 @use '@angular/material' as mat;
 
-// Material 3, dark, recoloured below with the app's original palette. The system font is used instead of
-// Roboto, so no font is fetched from Google.
+// Material 3, recoloured below with the app's own palette. `color-scheme` picks light or dark: every
+// colour is a light-dark() pair. It follows the device unless Settings forces a mode (data-theme on
+// <html>, set by ThemeService). The system font is used instead of Roboto, so no font is fetched.
 html {
-  color-scheme: dark;
+  color-scheme: light dark;
   @include mat.theme(
     (
       color: (
-        theme-type: dark,
+        theme-type: color-scheme,
         primary: mat.$blue-palette,
       ),
       typography: (
@@ -32,48 +33,61 @@ html {
     )
   );
 
-  // The app's original colours, kept from before Material.
-  --bg: #0f1115;
-  --surface: #171a21;
-  --border: #2a2f3a;
-  --text: #eef1f6;
-  --muted: #9aa3b2;
-  --accent: #4f8cff;
-  --accent-soft: rgb(79 140 255 / 0.18);
-  --star: #ffc940;
-  --error: #ff6b6b;
-  --logo-bg: #222733;
+  // The app's own colours: light-dark(<light>, <dark>). Dark is the original palette.
+  --bg: light-dark(#f5f6f9, #0f1115);
+  --surface: light-dark(#ffffff, #171a21);
+  --border: light-dark(#d8dce5, #2a2f3a);
+  --text: light-dark(#151922, #eef1f6);
+  --muted: light-dark(#5a6375, #9aa3b2);
+  --accent: light-dark(#2563d9, #4f8cff);
+  --accent-soft: light-dark(rgb(37 99 217 / 0.12), rgb(79 140 255 / 0.18));
+  --star: light-dark(#d49a00, #ffc940);
+  --error: light-dark(#c4302b, #ff6b6b);
+  --logo-bg: light-dark(#e9ecf2, #222733);
+  // Behind channel logos, dark in both modes: most iptv-org logos are made for dark screens.
+  --logo-box: #222733;
+  --logo-box-text: #9aa3b2;
+  --accent-container: light-dark(#dde8fc, #1f3157);
 
   // Material's system colours, pointed at those, so its components match the rest of the app.
   --mat-sys-background: var(--bg);
   --mat-sys-surface: var(--bg);
   --mat-sys-surface-dim: var(--bg);
   --mat-sys-surface-bright: var(--logo-bg);
-  --mat-sys-surface-container-lowest: #0b0d11;
-  --mat-sys-surface-container-low: #13161c;
+  --mat-sys-surface-container-lowest: light-dark(#ffffff, #0b0d11);
+  --mat-sys-surface-container-low: light-dark(#fafbfc, #13161c);
   --mat-sys-surface-container: var(--surface);
-  --mat-sys-surface-container-high: #1c2029;
+  --mat-sys-surface-container-high: light-dark(#f0f2f6, #1c2029);
   --mat-sys-surface-container-highest: var(--logo-bg);
   --mat-sys-surface-variant: var(--logo-bg);
   --mat-sys-on-background: var(--text);
   --mat-sys-on-surface: var(--text);
   --mat-sys-on-surface-variant: var(--muted);
-  --mat-sys-outline: #3a4150;
+  --mat-sys-outline: light-dark(#b4bac6, #3a4150);
   --mat-sys-outline-variant: var(--border);
   --mat-sys-primary: var(--accent);
   --mat-sys-on-primary: #fff;
-  --mat-sys-primary-container: #1f3157;
+  --mat-sys-primary-container: var(--accent-container);
   --mat-sys-on-primary-container: var(--text);
   --mat-sys-secondary: var(--accent);
   --mat-sys-on-secondary: #fff;
-  --mat-sys-secondary-container: #1f3157;
+  --mat-sys-secondary-container: var(--accent-container);
   --mat-sys-on-secondary-container: var(--text);
   --mat-sys-tertiary: var(--accent);
   --mat-sys-on-tertiary: #fff;
-  --mat-sys-tertiary-container: #1f3157;
+  --mat-sys-tertiary-container: var(--accent-container);
   --mat-sys-on-tertiary-container: var(--text);
   --mat-sys-error: var(--error);
   --mat-sys-on-error: #fff;
+}
+
+// A mode picked in Settings wins over the device's.
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,

@@ -76,7 +76,12 @@
 		"WATCH": "Ver"
 	},
 	"SETTINGS": {
+		"APPEARANCE": "Apariencia",
+		"APPEARANCE_HINT": "Claro, oscuro o según el ajuste de tu dispositivo.",
 		"APP_LANGUAGE": "Idioma de la app",
-		"APP_LANGUAGE_HINT": "El idioma de los menús, botones y etiquetas de la app."
+		"APP_LANGUAGE_HINT": "El idioma de los menús, botones y etiquetas de la app.",
+		"DARK": "Oscuro",
+		"LIGHT": "Claro",
+		"SYSTEM": "Sistema"
 	}
 }

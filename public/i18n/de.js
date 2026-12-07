@@ -76,7 +76,12 @@
 		"WATCH": "Ansehen"
 	},
 	"SETTINGS": {
+		"APPEARANCE": "Erscheinungsbild",
+		"APPEARANCE_HINT": "Hell, dunkel oder wie auf deinem Gerät eingestellt.",
 		"APP_LANGUAGE": "App-Sprache",
-		"APP_LANGUAGE_HINT": "Die Sprache von Menüs, Schaltflächen und Beschriftungen in der App."
+		"APP_LANGUAGE_HINT": "Die Sprache von Menüs, Schaltflächen und Beschriftungen in der App.",
+		"DARK": "Dunkel",
+		"LIGHT": "Hell",
+		"SYSTEM": "System"
 	}
 }
