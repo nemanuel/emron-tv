@@ -30,6 +30,7 @@ npm start            # http://localhost:4200
 
 `npm run catalog:all` builds every language (slow: it tests thousands of streams).
 `node scripts/build-catalog.mjs --langs ara,eng` builds chosen languages without the stream check.
+`node scripts/make-icon.mjs` redraws the app icon SVGs in `public/icons/`; the PNGs and `favicon.ico` are rendered from them.
 
 ## Legal
 
