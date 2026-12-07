@@ -26,43 +26,45 @@
       [value]="search()"
       (input)="setSearch($event)"
     />
-    <app-multi-select
-      label="Categories"
-      [options]="categories()"
-      [selected]="selectedCategories()"
-      (selectedChange)="prefs.setCategories($event)"
-    />
-    <span class="count muted">{{ filtered().length }} channels</span>
-    <div class="views" role="group" aria-label="View">
-      <button
-        type="button"
-        title="Show as tiles"
-        aria-label="Show as tiles"
-        [class.on]="prefs.view() === 'tiles'"
-        [attr.aria-pressed]="prefs.view() === 'tiles'"
-        (click)="prefs.setView('tiles')"
-      >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <rect x="1" y="1" width="6" height="6" rx="1" />
-          <rect x="9" y="1" width="6" height="6" rx="1" />
-          <rect x="1" y="9" width="6" height="6" rx="1" />
-          <rect x="9" y="9" width="6" height="6" rx="1" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        title="Show as list"
-        aria-label="Show as list"
-        [class.on]="prefs.view() === 'list'"
-        [attr.aria-pressed]="prefs.view() === 'list'"
-        (click)="prefs.setView('list')"
-      >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <rect x="1" y="2" width="14" height="2.5" rx="1" />
-          <rect x="1" y="6.75" width="14" height="2.5" rx="1" />
-          <rect x="1" y="11.5" width="14" height="2.5" rx="1" />
-        </svg>
-      </button>
+    <div class="filters">
+      <app-multi-select
+        label="Categories"
+        [options]="categories()"
+        [selected]="selectedCategories()"
+        (selectedChange)="prefs.setCategories($event)"
+      />
+      <span class="count muted">{{ filtered().length }} channels</span>
+      <div class="views" role="group" aria-label="View">
+        <button
+          type="button"
+          title="Show as tiles"
+          aria-label="Show as tiles"
+          [class.on]="prefs.view() === 'tiles'"
+          [attr.aria-pressed]="prefs.view() === 'tiles'"
+          (click)="prefs.setView('tiles')"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="1" y="1" width="6" height="6" rx="1" />
+            <rect x="9" y="1" width="6" height="6" rx="1" />
+            <rect x="1" y="9" width="6" height="6" rx="1" />
+            <rect x="9" y="9" width="6" height="6" rx="1" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          title="Show as list"
+          aria-label="Show as list"
+          [class.on]="prefs.view() === 'list'"
+          [attr.aria-pressed]="prefs.view() === 'list'"
+          (click)="prefs.setView('list')"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="1" y="2" width="14" height="2.5" rx="1" />
+            <rect x="1" y="6.75" width="14" height="2.5" rx="1" />
+            <rect x="1" y="11.5" width="14" height="2.5" rx="1" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 }
