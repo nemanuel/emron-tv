@@ -130,7 +130,11 @@
   }
 
   .star {
-    position: static;
+    // Relative, not static: the button's 48px touch target is absolutely positioned and would
+    // otherwise centre itself on the whole row, so a tap mid-row would star instead of open.
+    position: relative;
+    top: auto;
+    inset-inline-end: auto;
     flex: none;
     background: transparent;
     color: var(--muted);
